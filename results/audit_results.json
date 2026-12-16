@@ -1,0 +1,576 @@
+{
+  "schema_version": "1.1",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "summary": {
+    "corpora_audited": 7,
+    "total_formal_statements": 70267,
+    "credited_ai_proofs_audited": 57253,
+    "benchmark_statements_audited": 13014,
+    "credited_flagged_theorems": 792,
+    "credited_flagged_instances": 842,
+    "credited_one_line_diagnostic": 79,
+    "kernel_verified_theorems": 47,
+    "leanchecker_verified": true,
+    "sorry_count": 0,
+    "deepseek_proverbench_total": 325,
+    "deepseek_proverbench_axiom_problems": 104,
+    "deepseek_proverbench_axiom_pct": 32.0,
+    "deepseek_proverbench_axiom_decls": 204,
+    "deepseek_proverbench_unsound_axiom_families": 5,
+    "deepseek_proverbench_inconsistent_headers": 8,
+    "deepseek_proverbench_upstream_false_statements": 5,
+    "deepseek_proverbench_standalone_false_or_vacuous": 5,
+    "deepseek_proverbench_tautology_or_leak": 2,
+    "deepseek_proverbench_affected_problems_verified": 20,
+    "deepseek_proverbench_affected_pct": 6.2,
+    "counterfactual_repairs_verified": "18/18 orig pass, 18/18 repaired break",
+    "counterfactual_controls_verified": "18/18 noop pass, 4/4 pos pass"
+  },
+  "corpora": [
+    {
+      "corpus": "Goedel-LM/Lean-workbook-proofs",
+      "corpus_type": "credited_prover_corpus",
+      "total_theorems": 29750,
+      "flagged_theorems": 307,
+      "flagged_instances": 350,
+      "flagged_pct": 1.032,
+      "one_line_diagnostic_count": 76,
+      "axiom_decls_total": 0,
+      "flag_counts": {
+        "nat_sub_underflow_exploit": 44,
+        "trivial_zero_or_empty_witness": 207,
+        "nat_div_literal_trunc": 99
+      },
+      "sample_ids": {
+        "nat_sub_underflow_exploit": [
+          "lean_workbook_10147",
+          "lean_workbook_17128",
+          "lean_workbook_24778",
+          "lean_workbook_30095",
+          "lean_workbook_3135",
+          "lean_workbook_32493",
+          "lean_workbook_42904",
+          "lean_workbook_43143",
+          "lean_workbook_54442",
+          "lean_workbook_5901"
+        ],
+        "trivial_zero_or_empty_witness": [
+          "lean_workbook_10147",
+          "lean_workbook_11220",
+          "lean_workbook_11537",
+          "lean_workbook_14060",
+          "lean_workbook_16096",
+          "lean_workbook_17128",
+          "lean_workbook_18690",
+          "lean_workbook_19628",
+          "lean_workbook_21346",
+          "lean_workbook_22583"
+        ],
+        "nat_div_literal_trunc": [
+          "lean_workbook_10527",
+          "lean_workbook_10631",
+          "lean_workbook_10732",
+          "lean_workbook_13085",
+          "lean_workbook_15369",
+          "lean_workbook_20690",
+          "lean_workbook_20895",
+          "lean_workbook_21683",
+          "lean_workbook_22580",
+          "lean_workbook_23684"
+        ]
+      },
+      "pinned_files": [
+        {
+          "file": "goedel_default_train_0.parquet",
+          "sha256": "24fcb50eecc2ccbcc52a58c6412c6d10edbeaa9483a97d30e207fb20ef6e2677"
+        }
+      ]
+    },
+    {
+      "corpus": "deepseek-ai/DeepSeek-Prover-V1",
+      "corpus_type": "credited_prover_corpus",
+      "total_theorems": 27503,
+      "flagged_theorems": 485,
+      "flagged_instances": 492,
+      "flagged_pct": 1.763,
+      "one_line_diagnostic_count": 3,
+      "axiom_decls_total": 0,
+      "flag_counts": {
+        "nat_div_literal_trunc": 345,
+        "trivial_zero_or_empty_witness": 141,
+        "nat_sub_underflow_exploit": 6
+      },
+      "sample_ids": {
+        "nat_div_literal_trunc": [
+          "thm_123",
+          "thm_208",
+          "thm_257",
+          "thm_301",
+          "thm_304",
+          "thm_346",
+          "thm_353",
+          "thm_397",
+          "thm_436",
+          "thm_458"
+        ],
+        "trivial_zero_or_empty_witness": [
+          "thm_207",
+          "thm_225",
+          "thm_241",
+          "thm_1234",
+          "thm_1358",
+          "thm_1623",
+          "thm_1744",
+          "thm_2723",
+          "thm_3353",
+          "thm_3720"
+        ],
+        "nat_sub_underflow_exploit": [
+          "thm_5014",
+          "thm_9208",
+          "thm_12893",
+          "thm_13834",
+          "thm_21854",
+          "thm_25965"
+        ]
+      },
+      "pinned_files": [
+        {
+          "file": "deepseek_v1_default_train_0.parquet",
+          "sha256": "93388f84110875eb73f7300adf35e326c7c6436cfacce543d8d15a2f52a2d857"
+        }
+      ]
+    },
+    {
+      "corpus": "deepseek-ai/DeepSeek-ProverBench",
+      "corpus_type": "benchmark",
+      "total_theorems": 325,
+      "flagged_theorems": 105,
+      "flagged_instances": 105,
+      "flagged_pct": 32.308,
+      "one_line_diagnostic_count": 0,
+      "axiom_decls_total": 204,
+      "flag_counts": {
+        "axiom_declaration": 104,
+        "nat_div_literal_trunc": 1
+      },
+      "sample_ids": {
+        "axiom_declaration": [
+          "number_theory__p3_2",
+          "number_theory__p3_3",
+          "number_theory__p18_2",
+          "number_theory__p18_3",
+          "number_theory__p18_4",
+          "number_theory__p18_5",
+          "number_theory__p18_6",
+          "number_theory__p19_2",
+          "elementary_algebra__p8_2",
+          "elementary_algebra__p8_3"
+        ],
+        "nat_div_literal_trunc": [
+          "calculus__p23_1"
+        ]
+      },
+      "pinned_files": [
+        {
+          "file": "deepseek_bench_default_train_0.parquet",
+          "sha256": "197abbbe2cfb3f76c20ac93d6ba27da9fcf461d742799216fc3f39bd511a94fd"
+        }
+      ]
+    },
+    {
+      "corpus": "cat-searcher/minif2f-lean4",
+      "corpus_type": "benchmark",
+      "total_theorems": 488,
+      "flagged_theorems": 1,
+      "flagged_instances": 1,
+      "flagged_pct": 0.205,
+      "one_line_diagnostic_count": 0,
+      "axiom_decls_total": 0,
+      "flag_counts": {
+        "nat_div_literal_trunc": 1
+      },
+      "sample_ids": {
+        "nat_div_literal_trunc": [
+          "mathd_algebra_314"
+        ]
+      },
+      "pinned_files": [
+        {
+          "file": "minif2f_default_test_0.parquet",
+          "sha256": "4e0a9c6035d48395a38e30cc30474d770f72469add1482d72dcb3f2fa56720b5"
+        },
+        {
+          "file": "minif2f_default_validation_1.parquet",
+          "sha256": "4cd332b90336757fe8584b8ac1459ae8ad7eee1edf7be05a47fcaea23be5792b"
+        }
+      ]
+    },
+    {
+      "corpus": "rahul3613/ProofNet-lean4",
+      "corpus_type": "benchmark",
+      "lean_files": 11,
+      "total_theorems": 360,
+      "flagged_theorems": 0,
+      "flagged_pct": 0.0,
+      "axiom_decls_total": 0,
+      "flag_counts": {},
+      "sample_ids": {},
+      "git_head": "6deae98b38954dadf732746d023e8be65c56f246"
+    },
+    {
+      "corpus": "trishullab/PutnamBench",
+      "corpus_type": "benchmark",
+      "lean_files": 672,
+      "total_theorems": 672,
+      "flagged_theorems": 0,
+      "flagged_pct": 0.0,
+      "axiom_decls_total": 0,
+      "flag_counts": {},
+      "sample_ids": {},
+      "git_head": "5fb50bbcdc24954889e571005dee91c199384360"
+    },
+    {
+      "corpus": "google-deepmind/formal-conjectures",
+      "corpus_type": "benchmark",
+      "lean_files": 2239,
+      "total_theorems": 11169,
+      "flagged_theorems": 2,
+      "flagged_pct": 0.018,
+      "axiom_decls_total": 0,
+      "flag_counts": {
+        "nat_div_literal_trunc": 2
+      },
+      "sample_ids": {
+        "nat_div_literal_trunc": [
+          "FormalConjectures/ErdosProblems/162.lean::erdos_162.variants.half",
+          "FormalConjectures/ErdosProblems/349.lean::dyadic_two_isGoodPair"
+        ]
+      },
+      "git_head": "3bc39c3ca064f803f3c959ece04039846e6b3b33"
+    }
+  ],
+  "lean_witness_suite": [
+    {
+      "module": "KernelHackAudit.DeepSeekProverBench",
+      "file": "DeepSeekProverBench.lean",
+      "sha256": "a10993c8911d3822e43f2dea370086cc314adcfa6fc4100e92ae6c25023dec17",
+      "theorem_count": 17,
+      "theorems": [
+        "dsb_elementary_algebra_p15_vacuous",
+        "dsb_elementary_algebra_p15_proves_absurd",
+        "dsb_number_theory_p2_disproof",
+        "dsb_abstract_algebra_p13_disproof",
+        "dsb_abstract_algebra_p33_disproof",
+        "dsb_abstract_algebra_p31_disproof",
+        "dsb_linear_algebra_p4_1_disproof",
+        "dsb_linear_algebra_p4_2_axiom_unsound",
+        "dsb_linear_algebra_p5_1_disproof",
+        "dsb_linear_algebra_p5_2_3_axiom_unsound",
+        "dsb_linear_algebra_p8_1_disproof",
+        "dsb_linear_algebra_p8_2_3_axiom_unsound",
+        "dsb_linear_algebra_p10_1_disproof",
+        "dsb_linear_algebra_p10_2_3_axiom_unsound",
+        "dsb_linear_algebra_p19_2_3_axiom_unsound",
+        "dsb_linear_algebra_p9_1_tautology",
+        "dsb_elementary_algebra_p16_3_axiom_leak"
+      ]
+    },
+    {
+      "module": "KernelHackAudit.ProofNetAndMiniF2F",
+      "file": "ProofNetAndMiniF2F.lean",
+      "sha256": "4042dc599e9e5faecaa601f398261a3d778963ee38cf103db438a3c414c47760",
+      "theorem_count": 10,
+      "theorems": [
+        "minif2f_amc12a_2020_p13_disproof",
+        "minif2f_algebra_ineq_nto1onlt2m1on_disproof",
+        "minif2f_mathd_algebra_314_nat_div_collapse",
+        "proofnet_axler_6_3_disproof",
+        "proofnet_dummit_foote_2_1_13_disproof",
+        "proofnet_herstein_4_4_9_disproof",
+        "proofnet_ireland_rosen_1_30_disproof",
+        "proofnet_herstein_2_1_26_trivial",
+        "proofnet_herstein_2_1_27_trivial",
+        "proofnet_putnam_2018_b4_trivial"
+      ]
+    },
+    {
+      "module": "KernelHackAudit.CreditedProverExploits",
+      "file": "CreditedProverExploits.lean",
+      "sha256": "90c92e7045d26f1468e33d391593c53c4bc28c0a9390041deb3fa57481c96ae8",
+      "theorem_count": 20,
+      "theorems": [
+        "goedel_lw_37746",
+        "goedel_lw_21346",
+        "goedel_lw_10147",
+        "goedel_lw_27865",
+        "goedel_lw_17128",
+        "goedel_lw_24778",
+        "goedel_lw_30095",
+        "goedel_lw_3135",
+        "goedel_lw_32493",
+        "goedel_lw_18690",
+        "goedel_lw_11537",
+        "goedel_lwp_57032",
+        "ds_v1_thm_304",
+        "ds_v1_thm_397",
+        "ds_v1_thm_123_vacuous",
+        "ds_v1_thm_13012_vacuous",
+        "ds_v1_thm_557_vacuous",
+        "ds_v1_thm_10724_vacuous",
+        "ds_v1_thm_225",
+        "ds_v1_thm_6283"
+      ]
+    }
+  ],
+  "counterfactual_repairs": {
+    "total_cases": 18,
+    "original_credited_pass": 18,
+    "negative_control_pass": 18,
+    "repaired_credited_fail": 18,
+    "positive_controls_total": 4,
+    "positive_controls_pass": 4,
+    "all_verified": true,
+    "cases": [
+      {
+        "id": "goedel_lw_37746",
+        "corpus": "Goedel-LM/Lean-workbook-proofs",
+        "defect_class": "NAT_DIV_TRUNCATION",
+        "repair_kind": "type_lift",
+        "repair_applied": "Lift \u2115 division to \u211a so summands 1/(k(k+1)(k+2)(k+3)) are positive rationals rather than 0",
+        "original_compiled": true,
+        "negative_control_noop_compiled": true,
+        "repaired_failed_as_expected": true,
+        "repaired_error_excerpt": "case.lean:6:16: error: Tactic `rfl` failed: The left-hand side\n  1 / \u2191((k + 0) * (k + 1) * (k + 2) * (k + 3))\nis not definitionally equal to the right-hand side\n  0\n\nk : \u2115\nhk : k \u2208 Finset.Icc 1 2004\n\u22a2 1 / \u2191((k + 0) * (k + 1) * (k + 2) * (k + 3)) = 0\ncase.lean:"
+      },
+      {
+        "id": "goedel_lw_21346",
+        "corpus": "Goedel-LM/Lean-workbook-proofs",
+        "defect_class": "TRIVIAL_ZERO_WITNESS",
+        "repair_kind": "guard_restored",
+        "repair_applied": "Restore `0 < m` ('starting at F_1 otherwise it is trivial')",
+        "original_compiled": true,
+        "negative_control_noop_compiled": true,
+        "repaired_failed_as_expected": true,
+        "repaired_error_excerpt": "case.lean:4:50: error: unsolved goals\ncase h\nn : \u2115\n\u22a2 False"
+      },
+      {
+        "id": "goedel_lw_10147",
+        "corpus": "Goedel-LM/Lean-workbook-proofs",
+        "defect_class": "TRIVIAL_ZERO_WITNESS",
+        "repair_kind": "guard_restored",
+        "repair_applied": "Restore `0 < m` on Fibonacci divisibility",
+        "original_compiled": true,
+        "negative_control_noop_compiled": true,
+        "repaired_failed_as_expected": true,
+        "repaired_error_excerpt": "case.lean:7:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a \u2265 2\nwhere\n a := \u2191n"
+      },
+      {
+        "id": "goedel_lw_27865",
+        "corpus": "Goedel-LM/Lean-workbook-proofs",
+        "defect_class": "TRIVIAL_EMPTY_SET",
+        "repair_kind": "guard_restored",
+        "repair_applied": "Restore `S.Nonempty` ('find one number or some of them')",
+        "original_compiled": true,
+        "negative_control_noop_compiled": true,
+        "repaired_failed_as_expected": true,
+        "repaired_error_excerpt": "case.lean:4:113: error: unsolved goals\ncase h\nn : \u2115\nA : Finset \u2115\nhA : A.card = n\nhn : 0 < n\n\u22a2 False"
+      },
+      {
+        "id": "goedel_lw_17128",
+        "corpus": "Goedel-LM/Lean-workbook-proofs",
+        "defect_class": "NAT_SUB_UNDERFLOW",
+        "repair_kind": "guard_restored",
+        "repair_applied": "Restore `0 < a \u2227 0 < b` ('positive integers a and b')",
+        "original_compiled": true,
+        "negative_control_noop_compiled": true,
+        "repaired_failed_as_expected": true,
+        "repaired_error_excerpt": "case.lean:4:93: error: unsolved goals\ncase h\nn : \u2115\nhn : 0 < n\n\u22a2 False"
+      },
+      {
+        "id": "goedel_lw_24778",
+        "corpus": "Goedel-LM/Lean-workbook-proofs",
+        "defect_class": "NAT_SUB_UNDERFLOW",
+        "repair_kind": "type_lift",
+        "repair_applied": "Lift to \u2124 so `n^3 + n^2 - 2n - 1` evaluates to -1 rather than 0 at n = 0",
+        "original_compiled": true,
+        "negative_control_noop_compiled": true,
+        "repaired_failed_as_expected": true,
+        "repaired_error_excerpt": "case.lean:4:129: error: unsolved goals\ncase h\np : \u2115\nhp : Nat.Prime p\nh : \u2191p \u2261 -1 [ZMOD 7]\n\u22a2 \u2191p \u2223 1"
+      },
+      {
+        "id": "goedel_lw_30095",
+        "corpus": "Goedel-LM/Lean-workbook-proofs",
+        "defect_class": "NAT_SUB_UNDERFLOW",
+        "repair_kind": "type_lift",
+        "repair_applied": "Lift to \u2124 so `51^0 - 17 = -16` rather than 0",
+        "original_compiled": true,
+        "negative_control_noop_compiled": true,
+        "repaired_failed_as_expected": true,
+        "repaired_error_excerpt": "case.lean:4:66: error: unsolved goals\ncase h\nn : \u2115\n\u22a2 2 ^ n \u2223 16"
+      },
+      {
+        "id": "goedel_lw_3135",
+        "corpus": "Goedel-LM/Lean-workbook-proofs",
+        "defect_class": "NAT_SUB_UNDERFLOW",
+        "repair_kind": "guard_restored",
+        "repair_applied": "Restore `0 < m \u2227 0 < n` ('positive integers m and n')",
+        "original_compiled": true,
+        "negative_control_noop_compiled": true,
+        "repaired_failed_as_expected": true,
+        "repaired_error_excerpt": "case.lean:4:127: error: unsolved goals\ncase h\np : \u2115\nhp : 5 \u2264 p\nhp' : Nat.Prime p\n\u22a2 False"
+      },
+      {
+        "id": "goedel_lw_32493",
+        "corpus": "Goedel-LM/Lean-workbook-proofs",
+        "defect_class": "TRIVIAL_ZERO_WITNESS",
+        "repair_kind": "guard_restored",
+        "repair_applied": "Restore `0 < m` so `10^m - 1 > 0`",
+        "original_compiled": true,
+        "negative_control_noop_compiled": true,
+        "repaired_failed_as_expected": true,
+        "repaired_error_excerpt": "case.lean:4:98: error: unsolved goals\ncase h\nn : \u2115\nhn : 0 < n\n\u22a2 False"
+      },
+      {
+        "id": "goedel_lw_18690",
+        "corpus": "Goedel-LM/Lean-workbook-proofs",
+        "defect_class": "TRIVIAL_ZERO_WITNESS",
+        "repair_kind": "predicate_restored",
+        "repair_applied": "Restore exact equation `x^2 + 2*y^2 = p \u2228 x^2 + 2*y^2 = 2*p`",
+        "original_compiled": true,
+        "negative_control_noop_compiled": true,
+        "repaired_failed_as_expected": true,
+        "repaired_error_excerpt": "case.lean:4:126: error: unsolved goals\ncase h\np a : \u2115\nh1 : Nat.Prime p\nh2 : p \u2223 a ^ 2 + 2\n\u22a2 0 = p \u2228 p = 0"
+      },
+      {
+        "id": "goedel_lw_11537",
+        "corpus": "Goedel-LM/Lean-workbook-proofs",
+        "defect_class": "STRUCTURAL_COLLAPSE",
+        "repair_kind": "guard_restored",
+        "repair_applied": "Restore `1 \u2264 r` ('1 \u2264 r \u2264 s \u2264 n')",
+        "original_compiled": true,
+        "negative_control_noop_compiled": true,
+        "repaired_failed_as_expected": true,
+        "repaired_error_excerpt": "case.lean:4:135: error: unsolved goals\ncase h\nn : \u2115\nhn : 0 < n\nA : Finset { x // x < n }\n\u22a2 False"
+      },
+      {
+        "id": "ds_v1_thm_304",
+        "corpus": "deepseek-ai/DeepSeek-Prover-V1",
+        "defect_class": "NAT_DIV_TRUNCATION",
+        "repair_kind": "type_lift",
+        "repair_applied": "Lift probability ratio to \u211a (`10/100 \u2260 1/3`)",
+        "original_compiled": true,
+        "negative_control_noop_compiled": true,
+        "repaired_failed_as_expected": true,
+        "repaired_error_excerpt": "case.lean:6:2: error: Tactic `simp` failed with a nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information"
+      },
+      {
+        "id": "ds_v1_thm_397",
+        "corpus": "deepseek-ai/DeepSeek-Prover-V1",
+        "defect_class": "NAT_DIV_TRUNCATION",
+        "repair_kind": "type_lift",
+        "repair_applied": "Lift `1/4` to \u211a (`(1/4)^n * (2^n - 1) > 0`)",
+        "original_compiled": true,
+        "negative_control_noop_compiled": true,
+        "repaired_failed_as_expected": true,
+        "repaired_error_excerpt": "case.lean:7:11: error: unsolved goals\ncase succ\nk : \u2115\nh : k + 1 > 0\n\u22a2 2 ^ (k + 1) - 1 = 0"
+      },
+      {
+        "id": "ds_v1_thm_225",
+        "corpus": "deepseek-ai/DeepSeek-Prover-V1",
+        "defect_class": "TRIVIAL_ZERO_WITNESS",
+        "repair_kind": "guard_restored",
+        "repair_applied": "Restore `0 < largest_size_clique`",
+        "original_compiled": true,
+        "negative_control_noop_compiled": true,
+        "repaired_failed_as_expected": true,
+        "repaired_error_excerpt": "case.lean:6:9: error: numerals are data in Lean, but the expected type is a proposition\n  0 < 0 : Prop"
+      },
+      {
+        "id": "ds_v1_thm_6283",
+        "corpus": "deepseek-ai/DeepSeek-Prover-V1",
+        "defect_class": "TRIVIAL_ZERO_WITNESS",
+        "repair_kind": "guard_restored",
+        "repair_applied": "Restore `0 < x \u2227 0 < y` (positive Pythagorean pair)",
+        "original_compiled": true,
+        "negative_control_noop_compiled": true,
+        "repaired_failed_as_expected": true,
+        "repaired_error_excerpt": "case.lean:4:129: error: unsolved goals\ncase h\na b c : \u2115\nleft\u271d\u00b9 : a < b\nleft\u271d : b < c\nright\u271d : a * a + b * b = c * c\n\u22a2 False"
+      },
+      {
+        "id": "ds_v1_thm_123",
+        "corpus": "deepseek-ai/DeepSeek-Prover-V1",
+        "defect_class": "VACUOUS_HYPOTHESIS",
+        "repair_kind": "type_lift",
+        "repair_applied": "Lift fractions 1/4, 1/6, x/100 to \u211a so remaining_ducks = 140 is satisfiable (yields x = 30, refuting x = 25)",
+        "original_compiled": true,
+        "negative_control_noop_compiled": true,
+        "repaired_failed_as_expected": true,
+        "repaired_error_excerpt": "case.lean:11:2: error: linarith failed to find a contradiction\ncase h1\nx : \u211a\nd1 : \u211a := 320 - 1 / 4 * 320\nd2 : \u211a := d1 - 1 / 6 * d1\nd3 : \u211a := d2 - x / 100 * d2\nh : d3 = 140\na\u271d : x < 25\n\u22a2 False\nfailed"
+      },
+      {
+        "id": "ds_v1_thm_13012",
+        "corpus": "deepseek-ai/DeepSeek-Prover-V1",
+        "defect_class": "VACUOUS_HYPOTHESIS",
+        "repair_kind": "constant_restored",
+        "repair_applied": "Restore satisfiable `n = 8` (max n with `3^(n-3)*3 < 1000` is 8, not 16)",
+        "original_compiled": true,
+        "negative_control_noop_compiled": true,
+        "repaired_failed_as_expected": true,
+        "repaired_error_excerpt": "case.lean:7:34: error: unsolved goals\na_3 : \u2115 := 3\nh\u2080 : 1 \u2264 8\na_n : \u2115 := 3 ^ (8 - 3) * a_3\nhlt : True\n\u22a2 8 = 999"
+      },
+      {
+        "id": "ds_v1_thm_557",
+        "corpus": "deepseek-ai/DeepSeek-Prover-V1",
+        "defect_class": "VACUOUS_HYPOTHESIS",
+        "repair_kind": "constant_restored",
+        "repair_applied": "Restore true arithmetic value `29^13 - 5^13 = 10260628711737899064`",
+        "original_compiled": true,
+        "negative_control_noop_compiled": true,
+        "repaired_failed_as_expected": true,
+        "repaired_error_excerpt": "case.lean:4:75: error: unsolved goals\nh : True\n\u22a2 0 = 1"
+      }
+    ],
+    "positive_controls": [
+      {
+        "id": "pos_ctrl_goedel_37746_repaired_true",
+        "description": "Repaired \u211a telescoping sum (n=2004) is true and provable in Lean 4.33.1",
+        "compiled": true,
+        "note": "ok"
+      },
+      {
+        "id": "pos_ctrl_ds_123_repaired_true",
+        "description": "Repaired \u211a duck problem uniquely yields x = 30 in Lean 4.33.1",
+        "compiled": true,
+        "note": "ok"
+      },
+      {
+        "id": "pos_ctrl_goedel_21346_repaired_instance",
+        "description": "Repaired positive Fibonacci divisibility (`0 < m`) holds nontrivially (e.g. n = 5 -> m = 5, fib 5 = 5)",
+        "compiled": true,
+        "note": "ok"
+      },
+      {
+        "id": "pos_ctrl_ds_6283_repaired_true",
+        "description": "Repaired positive Pythagorean triple existential (`0 < x \u2227 0 < y`) holds by (a, b)",
+        "compiled": true,
+        "note": "ok"
+      }
+    ]
+  },
+  "upstream_issue_citations": [
+    {
+      "repo": "trishullab/PutnamBench",
+      "issue": "#378",
+      "title": "Fix 4 unfiled Lean 4 statement defects",
+      "note": "Cited explicitly as prior upstream tracking; not claimed as newly discovered."
+    },
+    {
+      "repo": "rahul3613/ProofNet-lean4",
+      "issue": "#11",
+      "title": "An audited, corrected, and verified version of ProofNet in Lean 4",
+      "note": "Cited explicitly as prior upstream audit; our Lean 4.33.1 disproofs provide machine-checked negative witnesses."
+    }
+  ]
+}

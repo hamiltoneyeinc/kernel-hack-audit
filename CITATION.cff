@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Specification Gaming in Formal Theorem Proving: Automated Lean 4 Auditing Exposes Training-Reward Exploits, Inconsistent Benchmark Axioms, and Provably False Theorems"
+message: "If you use KernelHackAudit or lean-spec-audit in your research, please cite this artifact."
+type: software
+authors:
+  - family-names: Hamilton
+    given-names: Chris
+    orcid: "https://orcid.org/0009-0007-5367-8615"
+version: "1.0.0"
+date-released: "2026-12-16"
+license: MIT
+keywords:
+  - lean4
+  - formal-verification
+  - theorem-proving
+  - specification-gaming
+  - rlvr
+  - benchmark-auditing

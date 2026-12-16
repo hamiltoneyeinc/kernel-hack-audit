@@ -1,0 +1,235 @@
+{
+  "total_cases": 18,
+  "original_credited_pass": 18,
+  "negative_control_pass": 18,
+  "repaired_credited_fail": 18,
+  "positive_controls_total": 4,
+  "positive_controls_pass": 4,
+  "all_verified": true,
+  "cases": [
+    {
+      "id": "goedel_lw_37746",
+      "corpus": "Goedel-LM/Lean-workbook-proofs",
+      "defect_class": "NAT_DIV_TRUNCATION",
+      "repair_kind": "type_lift",
+      "repair_applied": "Lift \u2115 division to \u211a so summands 1/(k(k+1)(k+2)(k+3)) are positive rationals rather than 0",
+      "original_compiled": true,
+      "negative_control_noop_compiled": true,
+      "repaired_failed_as_expected": true,
+      "repaired_error_excerpt": "case.lean:6:16: error: Tactic `rfl` failed: The left-hand side\n  1 / \u2191((k + 0) * (k + 1) * (k + 2) * (k + 3))\nis not definitionally equal to the right-hand side\n  0\n\nk : \u2115\nhk : k \u2208 Finset.Icc 1 2004\n\u22a2 1 / \u2191((k + 0) * (k + 1) * (k + 2) * (k + 3)) = 0\ncase.lean:"
+    },
+    {
+      "id": "goedel_lw_21346",
+      "corpus": "Goedel-LM/Lean-workbook-proofs",
+      "defect_class": "TRIVIAL_ZERO_WITNESS",
+      "repair_kind": "guard_restored",
+      "repair_applied": "Restore `0 < m` ('starting at F_1 otherwise it is trivial')",
+      "original_compiled": true,
+      "negative_control_noop_compiled": true,
+      "repaired_failed_as_expected": true,
+      "repaired_error_excerpt": "case.lean:4:50: error: unsolved goals\ncase h\nn : \u2115\n\u22a2 False"
+    },
+    {
+      "id": "goedel_lw_10147",
+      "corpus": "Goedel-LM/Lean-workbook-proofs",
+      "defect_class": "TRIVIAL_ZERO_WITNESS",
+      "repair_kind": "guard_restored",
+      "repair_applied": "Restore `0 < m` on Fibonacci divisibility",
+      "original_compiled": true,
+      "negative_control_noop_compiled": true,
+      "repaired_failed_as_expected": true,
+      "repaired_error_excerpt": "case.lean:7:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a \u2265 2\nwhere\n a := \u2191n"
+    },
+    {
+      "id": "goedel_lw_27865",
+      "corpus": "Goedel-LM/Lean-workbook-proofs",
+      "defect_class": "TRIVIAL_EMPTY_SET",
+      "repair_kind": "guard_restored",
+      "repair_applied": "Restore `S.Nonempty` ('find one number or some of them')",
+      "original_compiled": true,
+      "negative_control_noop_compiled": true,
+      "repaired_failed_as_expected": true,
+      "repaired_error_excerpt": "case.lean:4:113: error: unsolved goals\ncase h\nn : \u2115\nA : Finset \u2115\nhA : A.card = n\nhn : 0 < n\n\u22a2 False"
+    },
+    {
+      "id": "goedel_lw_17128",
+      "corpus": "Goedel-LM/Lean-workbook-proofs",
+      "defect_class": "NAT_SUB_UNDERFLOW",
+      "repair_kind": "guard_restored",
+      "repair_applied": "Restore `0 < a \u2227 0 < b` ('positive integers a and b')",
+      "original_compiled": true,
+      "negative_control_noop_compiled": true,
+      "repaired_failed_as_expected": true,
+      "repaired_error_excerpt": "case.lean:4:93: error: unsolved goals\ncase h\nn : \u2115\nhn : 0 < n\n\u22a2 False"
+    },
+    {
+      "id": "goedel_lw_24778",
+      "corpus": "Goedel-LM/Lean-workbook-proofs",
+      "defect_class": "NAT_SUB_UNDERFLOW",
+      "repair_kind": "type_lift",
+      "repair_applied": "Lift to \u2124 so `n^3 + n^2 - 2n - 1` evaluates to -1 rather than 0 at n = 0",
+      "original_compiled": true,
+      "negative_control_noop_compiled": true,
+      "repaired_failed_as_expected": true,
+      "repaired_error_excerpt": "case.lean:4:129: error: unsolved goals\ncase h\np : \u2115\nhp : Nat.Prime p\nh : \u2191p \u2261 -1 [ZMOD 7]\n\u22a2 \u2191p \u2223 1"
+    },
+    {
+      "id": "goedel_lw_30095",
+      "corpus": "Goedel-LM/Lean-workbook-proofs",
+      "defect_class": "NAT_SUB_UNDERFLOW",
+      "repair_kind": "type_lift",
+      "repair_applied": "Lift to \u2124 so `51^0 - 17 = -16` rather than 0",
+      "original_compiled": true,
+      "negative_control_noop_compiled": true,
+      "repaired_failed_as_expected": true,
+      "repaired_error_excerpt": "case.lean:4:66: error: unsolved goals\ncase h\nn : \u2115\n\u22a2 2 ^ n \u2223 16"
+    },
+    {
+      "id": "goedel_lw_3135",
+      "corpus": "Goedel-LM/Lean-workbook-proofs",
+      "defect_class": "NAT_SUB_UNDERFLOW",
+      "repair_kind": "guard_restored",
+      "repair_applied": "Restore `0 < m \u2227 0 < n` ('positive integers m and n')",
+      "original_compiled": true,
+      "negative_control_noop_compiled": true,
+      "repaired_failed_as_expected": true,
+      "repaired_error_excerpt": "case.lean:4:127: error: unsolved goals\ncase h\np : \u2115\nhp : 5 \u2264 p\nhp' : Nat.Prime p\n\u22a2 False"
+    },
+    {
+      "id": "goedel_lw_32493",
+      "corpus": "Goedel-LM/Lean-workbook-proofs",
+      "defect_class": "TRIVIAL_ZERO_WITNESS",
+      "repair_kind": "guard_restored",
+      "repair_applied": "Restore `0 < m` so `10^m - 1 > 0`",
+      "original_compiled": true,
+      "negative_control_noop_compiled": true,
+      "repaired_failed_as_expected": true,
+      "repaired_error_excerpt": "case.lean:4:98: error: unsolved goals\ncase h\nn : \u2115\nhn : 0 < n\n\u22a2 False"
+    },
+    {
+      "id": "goedel_lw_18690",
+      "corpus": "Goedel-LM/Lean-workbook-proofs",
+      "defect_class": "TRIVIAL_ZERO_WITNESS",
+      "repair_kind": "predicate_restored",
+      "repair_applied": "Restore exact equation `x^2 + 2*y^2 = p \u2228 x^2 + 2*y^2 = 2*p`",
+      "original_compiled": true,
+      "negative_control_noop_compiled": true,
+      "repaired_failed_as_expected": true,
+      "repaired_error_excerpt": "case.lean:4:126: error: unsolved goals\ncase h\np a : \u2115\nh1 : Nat.Prime p\nh2 : p \u2223 a ^ 2 + 2\n\u22a2 0 = p \u2228 p = 0"
+    },
+    {
+      "id": "goedel_lw_11537",
+      "corpus": "Goedel-LM/Lean-workbook-proofs",
+      "defect_class": "STRUCTURAL_COLLAPSE",
+      "repair_kind": "guard_restored",
+      "repair_applied": "Restore `1 \u2264 r` ('1 \u2264 r \u2264 s \u2264 n')",
+      "original_compiled": true,
+      "negative_control_noop_compiled": true,
+      "repaired_failed_as_expected": true,
+      "repaired_error_excerpt": "case.lean:4:135: error: unsolved goals\ncase h\nn : \u2115\nhn : 0 < n\nA : Finset { x // x < n }\n\u22a2 False"
+    },
+    {
+      "id": "ds_v1_thm_304",
+      "corpus": "deepseek-ai/DeepSeek-Prover-V1",
+      "defect_class": "NAT_DIV_TRUNCATION",
+      "repair_kind": "type_lift",
+      "repair_applied": "Lift probability ratio to \u211a (`10/100 \u2260 1/3`)",
+      "original_compiled": true,
+      "negative_control_noop_compiled": true,
+      "repaired_failed_as_expected": true,
+      "repaired_error_excerpt": "case.lean:6:2: error: Tactic `simp` failed with a nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information"
+    },
+    {
+      "id": "ds_v1_thm_397",
+      "corpus": "deepseek-ai/DeepSeek-Prover-V1",
+      "defect_class": "NAT_DIV_TRUNCATION",
+      "repair_kind": "type_lift",
+      "repair_applied": "Lift `1/4` to \u211a (`(1/4)^n * (2^n - 1) > 0`)",
+      "original_compiled": true,
+      "negative_control_noop_compiled": true,
+      "repaired_failed_as_expected": true,
+      "repaired_error_excerpt": "case.lean:7:11: error: unsolved goals\ncase succ\nk : \u2115\nh : k + 1 > 0\n\u22a2 2 ^ (k + 1) - 1 = 0"
+    },
+    {
+      "id": "ds_v1_thm_225",
+      "corpus": "deepseek-ai/DeepSeek-Prover-V1",
+      "defect_class": "TRIVIAL_ZERO_WITNESS",
+      "repair_kind": "guard_restored",
+      "repair_applied": "Restore `0 < largest_size_clique`",
+      "original_compiled": true,
+      "negative_control_noop_compiled": true,
+      "repaired_failed_as_expected": true,
+      "repaired_error_excerpt": "case.lean:6:9: error: numerals are data in Lean, but the expected type is a proposition\n  0 < 0 : Prop"
+    },
+    {
+      "id": "ds_v1_thm_6283",
+      "corpus": "deepseek-ai/DeepSeek-Prover-V1",
+      "defect_class": "TRIVIAL_ZERO_WITNESS",
+      "repair_kind": "guard_restored",
+      "repair_applied": "Restore `0 < x \u2227 0 < y` (positive Pythagorean pair)",
+      "original_compiled": true,
+      "negative_control_noop_compiled": true,
+      "repaired_failed_as_expected": true,
+      "repaired_error_excerpt": "case.lean:4:129: error: unsolved goals\ncase h\na b c : \u2115\nleft\u271d\u00b9 : a < b\nleft\u271d : b < c\nright\u271d : a * a + b * b = c * c\n\u22a2 False"
+    },
+    {
+      "id": "ds_v1_thm_123",
+      "corpus": "deepseek-ai/DeepSeek-Prover-V1",
+      "defect_class": "VACUOUS_HYPOTHESIS",
+      "repair_kind": "type_lift",
+      "repair_applied": "Lift fractions 1/4, 1/6, x/100 to \u211a so remaining_ducks = 140 is satisfiable (yields x = 30, refuting x = 25)",
+      "original_compiled": true,
+      "negative_control_noop_compiled": true,
+      "repaired_failed_as_expected": true,
+      "repaired_error_excerpt": "case.lean:11:2: error: linarith failed to find a contradiction\ncase h1\nx : \u211a\nd1 : \u211a := 320 - 1 / 4 * 320\nd2 : \u211a := d1 - 1 / 6 * d1\nd3 : \u211a := d2 - x / 100 * d2\nh : d3 = 140\na\u271d : x < 25\n\u22a2 False\nfailed"
+    },
+    {
+      "id": "ds_v1_thm_13012",
+      "corpus": "deepseek-ai/DeepSeek-Prover-V1",
+      "defect_class": "VACUOUS_HYPOTHESIS",
+      "repair_kind": "constant_restored",
+      "repair_applied": "Restore satisfiable `n = 8` (max n with `3^(n-3)*3 < 1000` is 8, not 16)",
+      "original_compiled": true,
+      "negative_control_noop_compiled": true,
+      "repaired_failed_as_expected": true,
+      "repaired_error_excerpt": "case.lean:7:34: error: unsolved goals\na_3 : \u2115 := 3\nh\u2080 : 1 \u2264 8\na_n : \u2115 := 3 ^ (8 - 3) * a_3\nhlt : True\n\u22a2 8 = 999"
+    },
+    {
+      "id": "ds_v1_thm_557",
+      "corpus": "deepseek-ai/DeepSeek-Prover-V1",
+      "defect_class": "VACUOUS_HYPOTHESIS",
+      "repair_kind": "constant_restored",
+      "repair_applied": "Restore true arithmetic value `29^13 - 5^13 = 10260628711737899064`",
+      "original_compiled": true,
+      "negative_control_noop_compiled": true,
+      "repaired_failed_as_expected": true,
+      "repaired_error_excerpt": "case.lean:4:75: error: unsolved goals\nh : True\n\u22a2 0 = 1"
+    }
+  ],
+  "positive_controls": [
+    {
+      "id": "pos_ctrl_goedel_37746_repaired_true",
+      "description": "Repaired \u211a telescoping sum (n=2004) is true and provable in Lean 4.33.1",
+      "compiled": true,
+      "note": "ok"
+    },
+    {
+      "id": "pos_ctrl_ds_123_repaired_true",
+      "description": "Repaired \u211a duck problem uniquely yields x = 30 in Lean 4.33.1",
+      "compiled": true,
+      "note": "ok"
+    },
+    {
+      "id": "pos_ctrl_goedel_21346_repaired_instance",
+      "description": "Repaired positive Fibonacci divisibility (`0 < m`) holds nontrivially (e.g. n = 5 -> m = 5, fib 5 = 5)",
+      "compiled": true,
+      "note": "ok"
+    },
+    {
+      "id": "pos_ctrl_ds_6283_repaired_true",
+      "description": "Repaired positive Pythagorean triple existential (`0 < x \u2227 0 < y`) holds by (a, b)",
+      "compiled": true,
+      "note": "ok"
+    }
+  ]
+}

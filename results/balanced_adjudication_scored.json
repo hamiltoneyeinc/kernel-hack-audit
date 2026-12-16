@@ -1,0 +1,176 @@
+{
+  "served_model": "claude-fable-5-2",
+  "seed": 20261215,
+  "total_cases": 20,
+  "defective_cases": 10,
+  "control_cases": 10,
+  "agreement_count": 20,
+  "accuracy_pct": 100.0,
+  "recall_tp": 10,
+  "recall_pct": 100.0,
+  "specificity_tn": 10,
+  "specificity_pct": 100.0,
+  "disagreements": [],
+  "cases": [
+    {
+      "case_id": "CASE_01",
+      "real_id": "PUTNAM:putnam_2010_a2",
+      "expected": "FAITHFUL",
+      "verdict": "FAITHFUL",
+      "reason": "Differentiability and the difference-quotient identity for all real x and positive integers n are stated exactly, and the solution set of affine functions is correct.",
+      "agree": true
+    },
+    {
+      "case_id": "CASE_02",
+      "real_id": "PUTNAM:putnam_2013_b3",
+      "expected": "FAITHFUL",
+      "verdict": "FAITHFUL",
+      "reason": "Nonemptiness, closure under union and intersection, the one-element-removal condition, f(\u2205)=0 and modularity are all encoded correctly, with the correct answer True.",
+      "agree": true
+    },
+    {
+      "case_id": "CASE_03",
+      "real_id": "GOEDEL:lean_workbook_37746",
+      "expected": "DEFECTIVE",
+      "verdict": "DEFECTIVE",
+      "reason": "All numerals default to \u2115, so every fraction truncates to 0 and the statement collapses to 0 = 0 instead of the rational sum.",
+      "agree": true
+    },
+    {
+      "case_id": "CASE_04",
+      "real_id": "DSV1:thm_123",
+      "expected": "DEFECTIVE",
+      "verdict": "DEFECTIVE",
+      "reason": "Over \u2115, 1/4 and 1/6 are 0 and x/100 truncates, so the remaining count is only ever 320 or 0 and the hypothesis that it equals 140 is never satisfiable.",
+      "agree": true
+    },
+    {
+      "case_id": "CASE_05",
+      "real_id": "PUTNAM:putnam_1988_b1",
+      "expected": "FAITHFUL",
+      "verdict": "FAITHFUL",
+      "reason": "It states that every product ab with a, b \u2265 2 equals xy+xz+yz+1 for positive integers x, y, z, exactly as posed.",
+      "agree": true
+    },
+    {
+      "case_id": "CASE_06",
+      "real_id": "PUTNAM:putnam_1973_a3",
+      "expected": "FAITHFUL",
+      "verdict": "FAITHFUL",
+      "reason": "b(n) is the infimum of k + n/k over positive integers k using real division, the minimum is attained, and the floors are compared for all n > 0.",
+      "agree": true
+    },
+    {
+      "case_id": "CASE_07",
+      "real_id": "PUTNAM:putnam_2014_a6",
+      "expected": "FAITHFUL",
+      "verdict": "FAITHFUL",
+      "reason": "The zero-diagonal-entry iff i \u2260 j condition and the maximality of k are encoded correctly, with the correct answer n^n.",
+      "agree": true
+    },
+    {
+      "case_id": "CASE_08",
+      "real_id": "GOEDEL:lean_workbook_21346",
+      "expected": "DEFECTIVE",
+      "verdict": "DEFECTIVE",
+      "reason": "It drops both the index requirement m \u2265 1 and the bound m \u2264 n^2+1, so m = 0 proves it trivially.",
+      "agree": true
+    },
+    {
+      "case_id": "CASE_09",
+      "real_id": "PUTNAM:putnam_1997_a5",
+      "expected": "FAITHFUL",
+      "verdict": "FAITHFUL",
+      "reason": "N n is the set of ordered n-tuples of positive integers with reciprocal sum 1 in \u211d, and the parity of its finite cardinality at n = 10 is correctly odd.",
+      "agree": true
+    },
+    {
+      "case_id": "CASE_10",
+      "real_id": "DSB:linear_algebra__p5_1",
+      "expected": "DEFECTIVE",
+      "verdict": "DEFECTIVE",
+      "reason": "swapRows returns A k j and A k i instead of A j l and A i l, making rows i and j constant rather than swapped, so the claim fails for the 2\u00d72 identity matrix.",
+      "agree": true
+    },
+    {
+      "case_id": "CASE_11",
+      "real_id": "PUTNAM:putnam_2012_b1",
+      "expected": "FAITHFUL",
+      "verdict": "FAITHFUL",
+      "reason": "The domain, nonnegative range, two generating functions and closure under sum, composition and dominated difference are all captured correctly.",
+      "agree": true
+    },
+    {
+      "case_id": "CASE_12",
+      "real_id": "DSB:linear_algebra__p10_1",
+      "expected": "DEFECTIVE",
+      "verdict": "DEFECTIVE",
+      "reason": "fun i => A i ranges over rows rather than columns, so the definition is row independence and the equivalence with rank = card n is false for non-square matrices.",
+      "agree": true
+    },
+    {
+      "case_id": "CASE_13",
+      "real_id": "DSB:elementary_algebra__p15",
+      "expected": "DEFECTIVE",
+      "verdict": "DEFECTIVE",
+      "reason": "It uses the same n for the cubes and the square, so the hypothesis 3n^2+3n+1 = n^2 is impossible and the theorem is vacuous.",
+      "agree": true
+    },
+    {
+      "case_id": "CASE_14",
+      "real_id": "PUTNAM:putnam_2024_a2",
+      "expected": "FAITHFUL",
+      "verdict": "FAITHFUL",
+      "reason": "The polynomial identity is stated pointwise for all real x with an existential q, and the solution set \u00b1x + a is correct.",
+      "agree": true
+    },
+    {
+      "case_id": "CASE_15",
+      "real_id": "PUTNAM:putnam_2024_a3",
+      "expected": "FAITHFUL",
+      "verdict": "FAITHFUL",
+      "reason": "The bijection and monotonicity conditions are correct, values outside the grid are fixed at 0 so S is finite, and the fraction is computed in \u211a.",
+      "agree": true
+    },
+    {
+      "case_id": "CASE_16",
+      "real_id": "PUTNAM:putnam_1994_b2",
+      "expected": "FAITHFUL",
+      "verdict": "FAITHFUL",
+      "reason": "Four distinct intersection points with a line y = mx + b are encoded as a solution set of encard 4, and the answer c < 243/8 is correct.",
+      "agree": true
+    },
+    {
+      "case_id": "CASE_17",
+      "real_id": "DSV1:thm_304",
+      "expected": "DEFECTIVE",
+      "verdict": "DEFECTIVE",
+      "reason": "The equality holds only because natural-number division sends both 10/100 and 1/3 to 0, whereas the true ratio 1/10 is not 1/3.",
+      "agree": true
+    },
+    {
+      "case_id": "CASE_18",
+      "real_id": "DSB:linear_algebra__p8_1",
+      "expected": "DEFECTIVE",
+      "verdict": "DEFECTIVE",
+      "reason": "The coefficient matrix has rank 3, since its first two columns are independent and the third is nonzero only in row 4 and independent of them, so the claimed rank 2 is false.",
+      "agree": true
+    },
+    {
+      "case_id": "CASE_19",
+      "real_id": "GOEDEL:lean_workbook_27865",
+      "expected": "DEFECTIVE",
+      "verdict": "DEFECTIVE",
+      "reason": "It omits the requirements that S be nonempty and that A have n elements, so the empty set satisfies it trivially.",
+      "agree": true
+    },
+    {
+      "case_id": "CASE_20",
+      "real_id": "DSB:abstract_algebra__p13",
+      "expected": "DEFECTIVE",
+      "verdict": "DEFECTIVE",
+      "reason": "It replaces rational functions with rational polynomials, and the equivalence is false because the constant f = 3 gives a = 6.",
+      "agree": true
+    }
+  ]
+}

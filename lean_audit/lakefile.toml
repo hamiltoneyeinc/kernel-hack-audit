@@ -1,0 +1,10 @@
+name = "KernelHackAudit"
+version = "0.1.0"
+defaultTargets = ["KernelHackAudit"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "KernelHackAudit"

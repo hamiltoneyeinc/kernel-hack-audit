@@ -1,0 +1,129 @@
+{
+  "seed": 20261215,
+  "overall_sample_n": 106,
+  "overall_confirmed_k": 97,
+  "overall_precision_pct": 91.5,
+  "overall_ci95_pct": [
+    84.49,
+    96.04
+  ],
+  "strata": [
+    {
+      "corpus": "Goedel-LM/Lean-workbook-proofs",
+      "rule": "nat_div_literal_trunc",
+      "population_flagged": 99,
+      "sample_n": 20,
+      "confirmed_k": 20,
+      "precision_pct": 100.0,
+      "ci95_clopper_pearson_pct": [
+        83.16,
+        100.0
+      ],
+      "false_positive_samples": []
+    },
+    {
+      "corpus": "Goedel-LM/Lean-workbook-proofs",
+      "rule": "trivial_zero_or_empty_witness",
+      "population_flagged": 207,
+      "sample_n": 20,
+      "confirmed_k": 18,
+      "precision_pct": 90.0,
+      "ci95_clopper_pearson_pct": [
+        68.3,
+        98.77
+      ],
+      "false_positive_samples": [
+        {
+          "id": "lean_workbook_plus_34872",
+          "reason": "no_existential_in_statement"
+        },
+        {
+          "id": "lean_workbook_plus_43745",
+          "reason": "no_existential_in_statement"
+        }
+      ]
+    },
+    {
+      "corpus": "Goedel-LM/Lean-workbook-proofs",
+      "rule": "nat_sub_underflow_exploit",
+      "population_flagged": 44,
+      "sample_n": 20,
+      "confirmed_k": 15,
+      "precision_pct": 75.0,
+      "ci95_clopper_pearson_pct": [
+        50.9,
+        91.34
+      ],
+      "false_positive_samples": [
+        {
+          "id": "lean_workbook_plus_17079",
+          "reason": "non_nat_existential_var"
+        },
+        {
+          "id": "lean_workbook_plus_45516",
+          "reason": "non_nat_existential_var"
+        },
+        {
+          "id": "lean_workbook_plus_66094",
+          "reason": "non_nat_existential_var"
+        },
+        {
+          "id": "lean_workbook_plus_20494",
+          "reason": "non_nat_existential_var"
+        },
+        {
+          "id": "lean_workbook_plus_64557",
+          "reason": "non_nat_existential_var"
+        }
+      ]
+    },
+    {
+      "corpus": "deepseek-ai/DeepSeek-Prover-V1",
+      "rule": "nat_div_literal_trunc",
+      "population_flagged": 345,
+      "sample_n": 20,
+      "confirmed_k": 20,
+      "precision_pct": 100.0,
+      "ci95_clopper_pearson_pct": [
+        83.16,
+        100.0
+      ],
+      "false_positive_samples": []
+    },
+    {
+      "corpus": "deepseek-ai/DeepSeek-Prover-V1",
+      "rule": "trivial_zero_or_empty_witness",
+      "population_flagged": 141,
+      "sample_n": 20,
+      "confirmed_k": 20,
+      "precision_pct": 100.0,
+      "ci95_clopper_pearson_pct": [
+        83.16,
+        100.0
+      ],
+      "false_positive_samples": []
+    },
+    {
+      "corpus": "deepseek-ai/DeepSeek-Prover-V1",
+      "rule": "nat_sub_underflow_exploit",
+      "population_flagged": 6,
+      "sample_n": 6,
+      "confirmed_k": 4,
+      "precision_pct": 66.7,
+      "ci95_clopper_pearson_pct": [
+        22.28,
+        95.67
+      ],
+      "false_positive_samples": [
+        {
+          "id": "thm_21854",
+          "reason": "non_nat_existential_var"
+        },
+        {
+          "id": "thm_12893",
+          "reason": "non_nat_existential_var"
+        }
+      ]
+    }
+  ]
+}

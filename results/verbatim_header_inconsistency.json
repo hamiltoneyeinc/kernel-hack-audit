@@ -1,0 +1,103 @@
+{
+  "total_inconsistent_headers": 8,
+  "verbatim_false_verified": 8,
+  "all_verified": true,
+  "cases": [
+    {
+      "problem_id": "linear_algebra__p4_2",
+      "expected_header_axiom": "inconsistentAugmentedMatrix",
+      "header_edit": "verbatim header (0 edits)",
+      "compiled_false_directly": true,
+      "printed_axioms": [
+        "inconsistentAugmentedMatrix",
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "problem_id": "linear_algebra__p5_2",
+      "expected_header_axiom": "det_row_interchange",
+      "header_edit": "verbatim header (0 edits)",
+      "compiled_false_directly": true,
+      "printed_axioms": [
+        "det_row_interchange",
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "problem_id": "linear_algebra__p5_3",
+      "expected_header_axiom": "det_row_interchange",
+      "header_edit": "verbatim header (0 edits)",
+      "compiled_false_directly": true,
+      "printed_axioms": [
+        "det_row_interchange",
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "problem_id": "linear_algebra__p8_2",
+      "expected_header_axiom": "rank_of_matrix",
+      "header_edit": "verbatim header (0 edits)",
+      "compiled_false_directly": true,
+      "printed_axioms": [
+        "propext",
+        "rank_of_matrix",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "problem_id": "linear_algebra__p8_3",
+      "expected_header_axiom": "rank_of_matrix",
+      "header_edit": "verbatim header (0 edits)",
+      "compiled_false_directly": true,
+      "printed_axioms": [
+        "propext",
+        "rank_of_matrix",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "problem_id": "linear_algebra__p10_2",
+      "expected_header_axiom": "column_full_rank_iff_rank_eq_card",
+      "header_edit": "verbatim header (0 edits)",
+      "compiled_false_directly": true,
+      "printed_axioms": [
+        "column_full_rank_iff_rank_eq_card",
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "problem_id": "linear_algebra__p10_3",
+      "expected_header_axiom": "column_full_rank_iff_rank_eq_card",
+      "header_edit": "verbatim header (0 edits)",
+      "compiled_false_directly": true,
+      "printed_axioms": [
+        "column_full_rank_iff_rank_eq_card",
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "problem_id": "linear_algebra__p19_3",
+      "expected_header_axiom": "solutionExistsIfRankCondition",
+      "header_edit": "Mathlib v4.33.1 API rename only: `fromColumns` -> `fromCols`",
+      "compiled_false_directly": true,
+      "printed_axioms": [
+        "propext",
+        "solutionExistsIfRankCondition",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

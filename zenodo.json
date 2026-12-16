@@ -1,0 +1,22 @@
+{
+  "title": "Specification Gaming in Formal Theorem Proving: Automated Lean 4 Auditing Exposes Training-Reward Exploits, Inconsistent Benchmark Axioms, and Provably False Theorems",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Hamilton, Chris",
+      "orcid": "0009-0007-5367-8615"
+    }
+  ],
+  "description": "Reproducible Lean 4.33.1 proof suite (47 standard-axiom theorems plus 8 verbatim benchmark header inconsistency checks), deterministic lean-spec-audit CLI, stratified precision receipts, controlled counterfactual repair harness, and 7-page manuscript auditing 70,267 formal declarations across 7 public Lean 4 corpora.",
+  "license": "mit",
+  "keywords": [
+    "Lean 4",
+    "formal theorem proving",
+    "RLVR",
+    "specification gaming",
+    "benchmark soundness",
+    "autoformalization"
+  ],
+  "access_right": "open"
+}
