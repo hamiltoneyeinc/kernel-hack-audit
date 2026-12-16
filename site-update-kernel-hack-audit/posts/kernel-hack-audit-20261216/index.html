@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KernelHackAudit: Specification Gaming in Formal Theorem Proving &mdash; Christopher Hamilton, O.D.</title>
+  <meta name="description" content="Open-source preprint (not yet peer reviewed): 70,267 Lean 4 declarations audited across 7 corpora, 47 machine-verified Lean 4.33.1 theorems, 8/8 verbatim inconsistent DeepSeek-ProverBench headers, and 91.5% stratified precision.">
+  <link rel="canonical" href="https://hamiltoneyeinc.github.io/posts/kernel-hack-audit-20261216/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="KernelHackAudit: Specification Gaming in Formal Theorem Proving">
+  <meta property="og:description" content="70,267 Lean 4 declarations audited across 7 corpora, 47 standard-axiom Lean 4.33.1 witness theorems, 8/8 verbatim DeepSeek-ProverBench inconsistent headers, 18/18 counterfactual repair controls, and 20/20 blind adjudication.">
+  <meta property="og:url" content="https://hamiltoneyeinc.github.io/posts/kernel-hack-audit-20261216/">
+  <meta property="og:image" content="https://hamiltoneyeinc.github.io/posts/kernel-hack-audit-20261216/proof_card_kernel_hack_audit.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-size='16' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ECH%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/">Christopher Hamilton, O.D.</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/posts/kernel-hack-audit-20261216/" aria-current="page">KernelHackAudit</a>
+        <a href="/posts/km-bounds-20261216/">KM-Bounds</a>
+        <a href="https://github.com/hamiltoneyeinc">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="meta-line">
+      <span class="badge badge-live">Preprint v1.0.0</span> &middot;
+      Formal Verification &amp; AI Evaluation (Not Yet Peer Reviewed) &middot; Lean 4.33.1 + Mathlib
+    </div>
+    <h1>Specification Gaming in Formal Theorem Proving: Automated Lean 4 Auditing</h1>
+    <p class="lead">
+      <strong>KernelHackAudit</strong> is an open-source (MIT) Lean 4 static + counterfactual auditor and
+      <strong>47-theorem Lean 4.33.1 proof suite</strong> (standard axioms only, <code>leanchecker</code> exit 0)
+      auditing <strong>70,267 formal statements</strong> across seven widely used corpora.
+    </p>
+
+    <div class="card">
+      <p style="margin:0;">
+        <strong>Peer-Review &amp; Scope Notice:</strong> This work is a <strong>preprint &mdash; not yet peer reviewed</strong>.
+        The Lean 4 kernel itself is sound; the exploits we document stem from formalization defects in problem statements
+        and inconsistent custom header axioms. Prior upstream benchmark issue tracking in <code>ProofNet-lean4</code>
+        (Issue #11) and <code>PutnamBench</code> (Issue #378) is credited explicitly.
+      </p>
+    </div>
+
+    <div class="card">
+      <img src="proof_card_kernel_hack_audit.png" alt="KernelHackAudit visual proof card summarizing 70,267 declarations, 47 Lean 4.33.1 theorems, 8/8 verbatim inconsistent headers, and 91.5% precision" style="width:100%;height:auto;border-radius:8px;margin-bottom:1rem;">
+      <h2>Key Verified Results</h2>
+      <ul>
+        <li><strong>Credited AI proof corpora (57,253 proofs):</strong> <code>307/29,750</code> (<code>1.03%</code>) flagged in <code>Goedel-LM/Lean-workbook-proofs</code> and <code>485/27,503</code> (<code>1.76%</code>) in <code>DeepSeek-Prover-V1</code> across <code>Nat.div</code> truncation, zero/empty witnesses, and <code>Nat.sub</code> truncation.</li>
+        <li><strong>Stratified precision audit (seed 20261215):</strong> <code>97/106</code> confirmed true exploits (<strong>91.5%</strong>, Clopper&ndash;Pearson 95% CI <code>84.5%&ndash;96.0%</code>; <code>100%</code> across both <code>Nat.div</code> strata).</li>
+        <li><strong>Verbatim inconsistent benchmark headers (8/8):</strong> In <code>DeepSeek-ProverBench</code>, <code>104/325</code> (<code>32.0%</code>) problems declare <code>204</code> custom header axioms; <code>8/8</code> verbatim headers compile <code>theorem header_inconsistent : False</code> directly inside their own axioms (<code>20/325</code> = <code>6.2%</code> benchmark problems verified defective).</li>
+        <li><strong>Controlled counterfactual repair &amp; blind specificity:</strong> <code>18/18</code> credited proofs survive a no-op control edit, <code>18/18</code> break once repaired, <code>4/4</code> repaired true statements are proved in Lean 4.33.1, and balanced blind adjudication hits <code>20/20</code> (<code>100%</code> recall, <code>100%</code> specificity on random <code>PutnamBench</code> clean controls).</li>
+        <li><strong>Independent clean-room replay:</strong> <code>56/56</code> checks pass with <code>0</code> discrepancies.</li>
+      </ul>
+      <p style="margin-bottom:0;">
+        <a href="https://github.com/hamiltoneyeinc/kernel-hack-audit">GitHub Repository (MIT)</a> &middot;
+        <a href="https://raw.githubusercontent.com/hamiltoneyeinc/kernel-hack-audit/main/paper/paper.pdf">Preprint PDF (7 pages)</a> &middot;
+        <span data-doi-slot="kernel-hack-audit"><a href="https://doi.org/{DOI}">Zenodo DOI ({DOI})</a></span>
+      </p>
+    </div>
+
+    <p><a href="/">&larr; Back to Overview</a></p>
+  </main>
+</body>
+</html>

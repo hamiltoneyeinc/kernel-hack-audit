@@ -4,7 +4,7 @@ message: "If you use KernelHackAudit or lean-spec-audit in your research, please
 type: software
 authors:
   - family-names: Hamilton
-    given-names: Chris
+    given-names: Christopher
     orcid: "https://orcid.org/0009-0007-5367-8615"
 version: "1.0.0"
 date-released: "2026-12-16"
