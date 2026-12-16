@@ -15,7 +15,7 @@ I am sharing an open-source (MIT) preprint (not yet peer reviewed) and Lean 4.33
 
 Everything (Lean 4.33.1 suite pinned to Mathlib `0df444a3`, Python linter, verbatim header runner, counterfactual harness, and clean-room verification receipt `56/56 PASS`) is released under MIT:
 
-- Preprint DOI: https://doi.org/{DOI}
+- Preprint DOI: https://doi.org/10.5281/zenodo.25271843
 - GitHub repository: https://github.com/hamiltoneyeinc/kernel-hack-audit
 - Summary & verification notes: https://hamiltoneyeinc.github.io/posts/kernel-hack-audit-20261216/
 

@@ -24,7 +24,7 @@ Reply 1 (Links + Reproducible Artifacts):
 
 Full preprint PDF, 47 Lean 4.33.1 witness theorems (`leanchecker` exit 0), static + counterfactual linter, and independent clean-room verification receipt (56/56 PASS, 0 discrepancies):
 
-- Preprint DOI: https://doi.org/{DOI}
+- Preprint DOI: https://doi.org/10.5281/zenodo.25271843
 - Code & Lean proofs (MIT): https://github.com/hamiltoneyeinc/kernel-hack-audit
 - Release summary: https://hamiltoneyeinc.github.io/posts/kernel-hack-audit-20261216/
 

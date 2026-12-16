@@ -23,7 +23,7 @@ To verify we weren't just flagging benign syntax patterns, we ran three controls
 
 An independent clean-room verifier also replayed all 56 checks with `0` discrepancies, and all 47 witness theorems pass `lake env leanchecker` with strictly standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Prior upstream tracking in `ProofNet-lean4` Issue #11 and `PutnamBench` Issue #378 is credited explicitly.
 
-Preprint PDF (not yet peer reviewed): https://doi.org/{DOI}
+Preprint PDF (not yet peer reviewed): https://doi.org/10.5281/zenodo.25271843
 Repository & reproducible scripts: https://github.com/hamiltoneyeinc/kernel-hack-audit
 Release summary: https://hamiltoneyeinc.github.io/posts/kernel-hack-audit-20261216/
 
