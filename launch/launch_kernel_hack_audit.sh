@@ -1,101 +1,50 @@
 #!/usr/bin/env bash
-# Stage-Ready 1-Command Launch Script for KernelHackAudit (OPEN_AUTHORITY_ONLY)
-# Dry-run default (zero network calls):
-#   bash launch/launch_kernel_hack_audit.sh --dry-run
-# Live owner launch (requires explicit approval):
-#   bash launch/launch_kernel_hack_audit.sh --execute --confirm-owner-launch
+# Verification and Release Helper for KernelHackAudit (v1.1.0, MIT)
+# Default (--verify / --dry-run): zero network calls; validates SHA256SUMS,
+# local Lean/receipt audit JSON, CITATION.cff, and Zenodo metadata consistency.
+# Historical v1.0.0 bootstrap was completed at tag v1.0.0 (DOI 10.5281/zenodo.25271843).
+# v1.1.0 updates are published on the existing hamiltoneyeinc/kernel-hack-audit
+# repository via annotated tag v1.1.0 and Zenodo linked actions/newversion
+# (DOI 10.5281/zenodo.25327826; Concept DOI 10.5281/zenodo.25271842).
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 KIT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-BUNDLE_DIR="$(cd "$KIT_DIR/.." && pwd)"
-SLUG="kernel-hack-audit"
-OWNER="hamiltoneyeinc"
-AUTHOR_NAME="Christopher Hamilton"
-AUTHOR_EMAIL="christopherhamiltonresearch@gmail.com"
-POST_URL="https://hamiltoneyeinc.github.io/posts/kernel-hack-audit-20261216/"
-ZIP_PATH="${BUNDLE_DIR}/${SLUG}-v1.0.0-zenodo.zip"
-PDF_PATH="${KIT_DIR}/paper/paper.pdf"
-STATE_PATH="${BUNDLE_DIR}/shared/zenodo_state.json"
-DESC="Preprint (not yet peer reviewed): KernelHackAudit — Automated Lean 4 Auditing Exposes Training-Reward Exploits, Inconsistent Benchmark Axioms, and Provably False Theorems."
+VERSION="1.1.0"
+DOI="10.5281/zenodo.25327826"
+CONCEPT_DOI="10.5281/zenodo.25271842"
 
-EXECUTE=0
-CONFIRM=0
+MODE="verify"
 for arg in "$@"; do
   case "$arg" in
-    --dry-run) EXECUTE=0 ;;
-    --execute) EXECUTE=1 ;;
-    --confirm-owner-launch) CONFIRM=1 ;;
+    --verify|--dry-run) MODE="verify" ;;
     -h|--help)
-      echo "Usage: $0 [--dry-run | --execute --confirm-owner-launch]"
+      echo "Usage: $0 [--verify | --dry-run]"
       exit 0
       ;;
-    *) echo "ERROR: Unknown argument: $arg" >&2; exit 2 ;;
+    *) echo "ERROR: Unknown argument: $arg (use --verify or --dry-run)" >&2; exit 2 ;;
   esac
 done
 
-echo "=== [1/4] Verifying SHA256SUMS and staged Zenodo archive (${SLUG}) ==="
-(cd "$KIT_DIR" && sha256sum -c SHA256SUMS >/dev/null)
-python3 "${BUNDLE_DIR}/shared/zenodo_and_hydrate.py" \
-  --slug "$SLUG" --kit-dir "$KIT_DIR" --zip-path "$ZIP_PATH" --pdf-path "$PDF_PATH" --state-path "$STATE_PATH" --dry-run
+echo "=== [1/2] Verifying in-tree SHA256SUMS (${KIT_DIR}) ==="
+(cd "$KIT_DIR" && sha256sum --strict -c SHA256SUMS >/dev/null)
+echo "SHA256SUMS: PASS ($(wc -l < "$KIT_DIR/SHA256SUMS") files)"
 
-if [[ "$EXECUTE" -eq 0 ]]; then
-  echo "=== DRY-RUN COMPLETE (ZERO NETWORK CALLS) ==="
-  echo "Live launch command (run only after owner approval):"
-  echo "  bash $0 --execute --confirm-owner-launch"
-  exit 0
-fi
+echo "=== [2/2] Verifying v${VERSION} metadata & local audit receipt ==="
+python3 - "$KIT_DIR" "$VERSION" "$DOI" "$CONCEPT_DOI" <<'PY'
+import json, sys
+from pathlib import Path
 
-if [[ "$CONFIRM" -ne 1 ]]; then
-  echo "HUMAN GATE BLOCKED: Pass BOTH --execute AND --confirm-owner-launch." >&2
-  exit 3
-fi
-
-echo "=== [2/4] Creating/pushing GitHub repository & v1.0.0 release: ${OWNER}/${SLUG} ==="
-if ! gh repo view "${OWNER}/${SLUG}" >/dev/null 2>&1; then
-  gh repo create "${OWNER}/${SLUG}" --public --description "$DESC" --homepage "$POST_URL"
-else
-  gh repo edit "${OWNER}/${SLUG}" --description "$DESC" --homepage "$POST_URL"
-fi
-
-STAGE="$(mktemp -d "/tmp/gh-pub-${SLUG}.XXXXXX")"
-trap 'rm -rf -- "$STAGE"' EXIT
-rsync -a --exclude='.git' --exclude='__pycache__' --exclude='launch/launch_*.sh' --exclude='monetization.json' --exclude='launch_pack.json' "$KIT_DIR/" "$STAGE/"
-export GIT_TERMINAL_PROMPT=0
-git -C "$STAGE" init -b main >/dev/null
-git -C "$STAGE" config user.name "$AUTHOR_NAME"
-git -C "$STAGE" config user.email "$AUTHOR_EMAIL"
-git -C "$STAGE" add -A
-git -C "$STAGE" commit -m "Release ${SLUG} v1.0.0 (Preprint — not yet peer reviewed)" >/dev/null
-git -C "$STAGE" tag -a v1.0.0 -m "Release ${SLUG} v1.0.0"
-
-REMOTE="https://github.com/${OWNER}/${SLUG}.git"
-if ! gh api "repos/${OWNER}/${SLUG}/git/ref/tags/v1.0.0" >/dev/null 2>&1; then
-  git -C "$STAGE" push --atomic "$REMOTE" main refs/tags/v1.0.0
-else
-  echo "Tag v1.0.0 already exists on ${OWNER}/${SLUG}; skipping push idempotently."
-fi
-
-if ! gh release view v1.0.0 --repo "${OWNER}/${SLUG}" >/dev/null 2>&1; then
-  gh release create v1.0.0 --repo "${OWNER}/${SLUG}" --verify-tag \
-    --title "${SLUG} v1.0.0" \
-    --notes "Preprint (not yet peer reviewed). 47 Lean 4.33.1 theorems (standard axioms only, leanchecker exit 0), 70,267 declarations audited across 7 corpora, 8/8 verbatim DeepSeek-ProverBench inconsistent headers, 91.5% stratified precision, 18/18 counterfactual controls, and 20/20 blind adjudication." \
-    "$ZIP_PATH" "$PDF_PATH"
-fi
-
-RAW_PDF_URL="https://raw.githubusercontent.com/${OWNER}/${SLUG}/main/paper/paper.pdf"
-CODE="$(curl -sS -o /dev/null -w '%{http_code}' "$RAW_PDF_URL")"
-echo "Verified raw PDF HTTP ${CODE}: ${RAW_PDF_URL}"
-test "$CODE" = "200"
-
-echo "=== [3/4] Minting permanent Zenodo DOI & auto-hydrating site-update + staged drafts ==="
-python3 "${BUNDLE_DIR}/shared/zenodo_and_hydrate.py" \
-  --slug "$SLUG" --kit-dir "$KIT_DIR" --zip-path "$ZIP_PATH" --pdf-path "$PDF_PATH" --state-path "$STATE_PATH" \
-  --execute --confirm-owner-launch
-
-echo "=== [4/4] Launch complete (manual social posts remain owner-gated) ==="
-echo "  GitHub:          https://github.com/${OWNER}/${SLUG}"
-echo "  Raw PDF:         ${RAW_PDF_URL}"
-echo "  Zenodo State:    ${STATE_PATH}"
-echo "  Hydrated Site:   ${KIT_DIR}/site-update-${SLUG}/"
-echo "  Hydrated Drafts: ${KIT_DIR}/launch/draft_*.md"
+root, ver, doi, cdoi = Path(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4]
+audit = json.loads((root / "results/local_lean_and_receipt_audit.json").read_text())
+assert audit["all_checks_passed"] is True, "local_lean_and_receipt_audit.json failed"
+assert audit["theorems_checked"] == 47 and audit["standard_axioms_only"] is True
+zmeta = json.loads((root / "zenodo.json").read_text())
+assert zmeta["version"] == ver, f"zenodo.json version mismatch: {zmeta.get('version')}"
+cff = (root / "CITATION.cff").read_text()
+assert f'version: "{ver}"' in cff and doi in cff, "CITATION.cff version/DOI mismatch"
+readme = (root / "README.md").read_text()
+assert doi in readme and cdoi in readme, "README.md DOI/Concept DOI mismatch"
+print(f"Metadata & local replay audit: PASS (v{ver}, DOI {doi}, Concept {cdoi})")
+PY
+echo "=== VERIFY COMPLETE (ZERO NETWORK CALLS) ==="

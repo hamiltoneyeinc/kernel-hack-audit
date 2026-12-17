@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-17T12:58:16Z",
+  "runner": "src/verify_local_replay.py",
+  "scope": "Bundled local replay of Lean 4.33.1 witness suite, leanchecker, #print axioms purity, and cross-receipt consistency (does not re-read external Hugging Face parquet shards, which are pinned by SHA-256 in results/corpus_manifest.json).",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lake_build_exit_code": 0,
+  "leanchecker_exit_code": 0,
+  "theorems_checked": 47,
+  "expected_theorems": 47,
+  "all_theorems_present": true,
+  "standard_axioms_only": true,
+  "nonstandard_axioms": [],
+  "lean_files_verified": [
+    {
+      "module": "KernelHackAudit.DeepSeekProverBench",
+      "file": "DeepSeekProverBench.lean",
+      "sha256_match": true,
+      "sha256": "a10993c8911d3822e43f2dea370086cc314adcfa6fc4100e92ae6c25023dec17",
+      "theorem_count": 17,
+      "no_sorry_or_admit": true
+    },
+    {
+      "module": "KernelHackAudit.ProofNetAndMiniF2F",
+      "file": "ProofNetAndMiniF2F.lean",
+      "sha256_match": true,
+      "sha256": "4042dc599e9e5faecaa601f398261a3d778963ee38cf103db438a3c414c47760",
+      "theorem_count": 10,
+      "no_sorry_or_admit": true
+    },
+    {
+      "module": "KernelHackAudit.CreditedProverExploits",
+      "file": "CreditedProverExploits.lean",
+      "sha256_match": true,
+      "sha256": "d4dc5ed1eee3d14f546a8b072edc039a9ca5612d334c236e0ebd890b8ec749e2",
+      "theorem_count": 20,
+      "no_sorry_or_admit": true
+    }
+  ],
+  "receipt_checks": {
+    "total_formal_statements_match": true,
+    "credited_plus_benchmark_match": true,
+    "credited_flagged_theorems_match": true,
+    "credited_flagged_instances_match": true,
+    "credited_one_line_diagnostic_match": true,
+    "dsb_defect_partition_match": true,
+    "precision_strata_sum_match": true,
+    "precision_population_weighted_pct": 96.0,
+    "counterfactual_counts_match": true,
+    "verbatim_headers_match": true,
+    "adjudication_match": true,
+    "manifest_shards_count": 5,
+    "manifest_rows_total": 58066
+  },
+  "all_checks_passed": true
+}

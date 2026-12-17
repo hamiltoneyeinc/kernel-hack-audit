@@ -2,12 +2,12 @@
 """
 lean_spec_audit.py — Deterministic Automated Specification-Integrity Auditor for Lean 4 Corpora
 
-Reproduces the complete 7-corpus quantitative census (71,217 formal statements, including
+Reproduces the complete 7-corpus quantitative census (70,267 formal statements, including
 57,253 publicly credited AI proofs) and emits receipt-bound JSON + Markdown/CLI reports.
 
 Usage:
-  python3 lean_spec_audit.py --all --out results/b1_results.json
-  python3 lean_spec_audit.py --file path/to/file.lean
+  python3 src/lean_spec_audit.py --all --out results/audit_results.json
+  python3 src/lean_spec_audit.py --file path/to/file.lean
 """
 from __future__ import annotations
 

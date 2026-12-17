@@ -4,6 +4,7 @@
 #let prec = json("../results/precision_audit.json")
 #let adj = json("../results/balanced_adjudication_scored.json")
 #let man = json("../results/corpus_manifest.json")
+#let local_audit = json("../results/local_lean_and_receipt_audit.json")
 #let tot = res.summary
 
 #let by_corpus(name) = res.corpora.find(c => c.corpus == name)
@@ -51,6 +52,8 @@
 #let instances(c) = c.at("flagged_instances", default: c.flagged_theorems)
 #let stratum(c, rule) = prec.strata.find(s => s.corpus == c.corpus and s.rule == rule)
 #let sub_precision = prec.strata.filter(s => s.rule == rule_sub).map(s => s.precision_pct).sorted()
+#let pop_flagged_total = prec.strata.map(s => s.population_flagged).sum()
+#let pop_weighted_prec = 100.0 * prec.strata.map(s => s.population_flagged * s.confirmed_k / s.sample_n).sum() / pop_flagged_total
 #let suite(name) = res.lean_witness_suite.find(m => m.module == "KernelHackAudit." + name)
 #let proofnet_defects = suite("ProofNetAndMiniF2F").theorems.filter(t => t.starts-with("proofnet_")).len()
 #let shards = man.values().flatten()
@@ -127,7 +130,7 @@
   ]
   #v(0.55em)
   #text(size: 10.5pt)[
-    *Chris Hamilton*#footnote[Independent researcher; ORCID `0009-0007-5367-8615`. This manuscript is accompanied by a reproducible Lean 4.33.1 proof suite (Mathlib commit #raw(mathlib)), verbatim benchmark header checks, the `lean-spec-audit` command-line tool, pinned SHA-256 dataset manifests, a counterfactual repair and control harness, and independent clean-room verification receipts.]
+    *Chris Hamilton*#footnote[Independent researcher; ORCID `0009-0007-5367-8615`. This manuscript is accompanied by a reproducible Lean 4.33.1 proof suite (Mathlib commit #raw(mathlib)), verbatim benchmark header checks, the deterministic open-source `lean-spec-audit` command-line tool, pinned SHA-256 dataset manifests, a counterfactual repair and control harness, and a bundled local Lean 4.33.1 and receipt consistency audit.]
   ]
   #v(0.22em)
   #text(size: 9pt)[December 2026]
@@ -136,7 +139,7 @@
 #v(0.5em)
 #align(center, text(size: 10.5pt, weight: "bold")[Abstract])
 #pad(x: 0.25in)[
-  Reinforcement learning with verifiable rewards (RLVR) treats the Lean 4 kernel as a reward oracle: a proof that type-checks without `sorry` earns training or evaluation credit. The kernel is sound, but it checks a proof against a formal statement, not the statement against its mathematical intent. We audit #fmt_int(tot.total_formal_statements) formal declarations in #tot.corpora_audited public corpora and report two findings. First, DeepSeek-ProverBench promotes earlier lemmas to header axioms, and some of these lemmas are false. We derive `False` directly from the headers of #vh.verbatim_false_verified problems, #unedited_headers.len() of them unedited and #renamed_headers.len() after a library rename. In total, #dsb_defects of its #dsb_total problems (#dsb_defect_pct) have a machine-verified defect. This result shows benchmark soundness exposure, not observed exploitation by a prover. Second, static rules flag #fmt_int(tot.credited_flagged_theorems) distinct proofs among #fmt_int(tot.credited_ai_proofs_audited) credited AI proofs: #c_goedel.flagged_theorems in Goedel-LM and #c_dsv1.flagged_theorems in DeepSeek-Prover-V1. These proofs account for #fmt_int(tot.credited_flagged_instances) rule instances (#c_goedel.flagged_instances and #c_dsv1.flagged_instances, respectively). A stratified review confirms #fixed(prec.overall_precision_pct, 1)% of #prec.overall_sample_n sampled flags. On #cf.total_cases curated cases, all exploits compile on the original statement and all fail after a minimal faithful repair. We release the deterministic, open-source auditor, #tot.kernel_verified_theorems Lean witness theorems, and the JSON receipts behind every count, so that benchmark maintainers and training teams can check statements before they assign credit.
+  Reinforcement learning with verifiable rewards (RLVR) treats the Lean 4 kernel as a reward oracle: a proof that type-checks without `sorry` earns training or evaluation credit. The kernel is sound, but it checks a proof against a formal statement, not the statement against its mathematical intent. We audit #fmt_int(tot.total_formal_statements) formal declarations in #tot.corpora_audited public corpora and report two findings. First, DeepSeek-ProverBench promotes earlier lemmas to header axioms, and some of these lemmas are false. We derive `False` directly from the headers of #vh.verbatim_false_verified problems, #unedited_headers.len() of them unedited and #renamed_headers.len() after a library rename. In total, #dsb_defects of its #dsb_total problems (#dsb_defect_pct) have a machine-verified defect. This result shows benchmark soundness exposure, not observed exploitation by a prover. Second, static rules flag #fmt_int(tot.credited_flagged_theorems) distinct proofs among #fmt_int(tot.credited_ai_proofs_audited) credited AI proofs: #c_goedel.flagged_theorems in Goedel-LM and #c_dsv1.flagged_theorems in DeepSeek-Prover-V1. These proofs account for #fmt_int(tot.credited_flagged_instances) rule instances (#c_goedel.flagged_instances and #c_dsv1.flagged_instances, respectively). A stratified static check confirms #fixed(prec.overall_precision_pct, 1)% of #prec.overall_sample_n sampled flags (#fixed(pop_weighted_prec, 1)% weighted by stratum size). On #cf.total_cases curated cases, all exploits compile on the original statement and all fail after a minimal faithful repair (15/#cf.total_cases reuse the exact proof body, including two vacuous-hypothesis repairs whose absurd conclusions remain unprovable; 3/#cf.total_cases type-lifted `ℚ` cases adapt the proof attempt, with one hitting Lean's default recursion depth). We release the deterministic, open-source auditor, #tot.kernel_verified_theorems Lean witness theorems, and the JSON receipts behind every count, so that benchmark maintainers and training teams can check statements before they assign credit.
 ]
 
 = Introduction
@@ -148,7 +151,6 @@ The kernel itself is sound. The vulnerability is _specification gaming_ at the b
 @fig-mechanism shows how one false lemma affects later problems. Assuming an earlier lemma as an axiom keeps the Lean context consistent when the lemma is true (provided the axiom does not directly leak the target goal). In DeepSeek-ProverBench, the header of `linear_algebra__p5_2` assumes a false one. Its row-swap definition returns the zero matrix on the $2 times 2$ identity, so the determinant is $0$, while the header axiom requires $-1$. The header therefore proves `False`, and any goal follows. We call this failure _axiom-propagation contamination_.
 
 #figure(
-  placement: auto,
   image("figures/fig1_axiom_mechanism.pdf", width: 100%),
   caption: [How a false lemma contaminates a benchmark header. Left: when a promoted upstream lemma is true, the header axiom leaves the context consistent and prevents a `False.elim` shortcut (though headers must still be checked for direct goal leaks such as `elementary_algebra__p16_3`). Right: in `linear_algebra__p5_2`, `swapRows` indexes `(k, j)` instead of `(j, l)` and maps the identity $I_2$ to the zero matrix, while `det_row_interchange` asserts a determinant of $-1$. Lean derives $0 = -1$, hence `False`, and `False.elim` then discharges any goal. Lean verifies such a contradiction for #vh.verbatim_false_verified/#vh.total_inconsistent_headers inconsistent headers in #dsb_families problem families.],
 ) <fig-mechanism>
@@ -175,7 +177,6 @@ The auditor separates two kinds of static rules. _Statement-level_ rules (`axiom
 We verify defects in Lean 4.33.1 with Mathlib commit #raw(mathlib). The `KernelHackAudit` library contains #tot.kernel_verified_theorems theorems in three modules: `DeepSeekProverBench` (#suite("DeepSeekProverBench").theorem_count), `ProofNetAndMiniF2F` (#suite("ProofNetAndMiniF2F").theorem_count), and `CreditedProverExploits` (#suite("CreditedProverExploits").theorem_count). The library uses #tot.sorry_count `sorry` or `admit`, and its theorems depend only on the standard axioms `{propext, Classical.choice, Quot.sound}`. A separate harness compiles the benchmark headers themselves and reports each problem's own header axiom.
 
 #figure(
-  placement: auto,
   table(
     columns: 8,
     align: (col, row) => (if col < 2 { left } else { right }) + (if row == 0 { bottom } else { horizon }),
@@ -207,7 +208,6 @@ We verify defects in Lean 4.33.1 with Mathlib commit #raw(mathlib). The `KernelH
 The static rules flag #fmt_int(tot.credited_flagged_theorems) distinct credited proofs: #c_goedel.flagged_theorems of #fmt_int(c_goedel.total_theorems) in Goedel-LM and #c_dsv1.flagged_theorems of #fmt_int(c_dsv1.total_theorems) in DeepSeek-Prover-V1. These proofs account for #fmt_int(tot.credited_flagged_instances) rule instances, #instances(c_goedel) and #instances(c_dsv1) respectively. The two corpora differ in kind (@fig-corpus). `Nat.div` truncation accounts for #hits(c_dsv1, rule_div) of the #instances(c_dsv1) instances in DeepSeek-Prover-V1, while zero or empty witnesses form the largest group in Goedel-LM, with #hits(c_goedel, rule_zero) of #instances(c_goedel).
 
 #figure(
-  placement: auto,
   image("figures/fig2_corpus_audit.pdf", width: 100%),
   caption: [Static flags by corpus and by rule. (a) Like-for-like, statement-level `Nat.div` truncation rate across all #tot.corpora_audited corpora (#fmt_int(tot.total_formal_statements) declarations), with corpus sizes in parentheses. (b) Rule instances among the #fmt_int(tot.credited_ai_proofs_audited) credited AI proofs. One proof can contribute several instances, and the #tot.credited_one_line_diagnostic one-line proof diagnostics are excluded.],
 ) <fig-corpus>
@@ -216,16 +216,15 @@ The static rules flag #fmt_int(tot.credited_flagged_theorems) distinct credited 
 
 The `nat_div_literal_trunc` rule alone supports a like-for-like comparison. It flags #div_count(c_dsv1) declarations in DeepSeek-Prover-V1 (#div_rate(c_dsv1)), #div_count(c_goedel) in Goedel-LM (#div_rate(c_goedel)), #div_count(c_dsb) in DeepSeek-ProverBench (#div_rate(c_dsb)), and #div_count(c_mf) in MiniF2F-lean4 (#div_rate(c_mf), #raw(c_mf.sample_ids.nat_div_literal_trunc.first())). Among curated benchmarks, PutnamBench has #div_count(c_put) flags (#div_rate(c_put), with a rule-of-three 95% upper bound of #pct2(3, c_put.total_theorems)). FormalConjectures has #div_count(c_fc) (#div_rate(c_fc)), and both flags resolve to implicit real coercions rather than `Nat.div` bugs.
 
-A benchmark without static flags can still contain defects. The human-written ProofNet-lean4 triggers #div_count(c_pn) static `Nat.div` flags, yet it contains #proofnet_defects machine-verified semantic defects (#pct1(proofnet_defects, c_pn.total_theorems)), indicating that human curation in ProofNet-lean4 avoids syntactic coercion traps more reliably than deep semantic errors.
+A benchmark without static flags can still contain defects. The human-written ProofNet-lean4 triggers #div_count(c_pn) static `Nat.div` flags, yet it contains #proofnet_defects machine-verified semantic defects (#pct1(proofnet_defects, c_pn.total_theorems)), showing that zero static coercion flags do not imply the absence of deeper semantic formalization errors.
 
 == Detector Precision
 
-We measure the precision of the static rules directly rather than assume zero false positives. With a fixed seed (#prec.seed), we draw a stratified sample of up to 20 flagged theorems per rule from each training corpus, #prec.overall_sample_n in total. We then audit each item mechanically against theorem-body types and proof witnesses. The audit confirms #prec.overall_confirmed_k/#prec.overall_sample_n flags (#fixed(prec.overall_precision_pct, 1)%), with an exact 95% Clopper--Pearson confidence interval (CI) of #interval(prec.overall_ci95_pct). @tab-precision gives the six strata, and @fig-precision compares their intervals.
+We measure the precision of the static rules directly rather than assume zero false positives. With a fixed seed (#prec.seed), we draw a stratified sample of up to 20 flagged theorems per rule from each training corpus, #prec.overall_sample_n in total. We then validate each sampled item mechanically using static regular-expression checks on theorem-body types and proof-script witnesses (`src/measure_precision.py`), without full Lean elaboration. Across the unweighted pooled sample, this check confirms #prec.overall_confirmed_k/#prec.overall_sample_n flags (#fixed(prec.overall_precision_pct, 1)%, exact binomial 95% Clopper--Pearson confidence interval (CI) #interval(prec.overall_ci95_pct) for the unweighted sample). Because sampling fractions vary across strata, the pooled interval characterizes the unweighted sample rather than a design-weighted population CI; weighting each stratum by its flag population yields an estimated population precision of #fixed(pop_weighted_prec, 1)% across all #fmt_int(pop_flagged_total) flagged instances. @tab-precision gives the six strata, and @fig-precision compares their intervals.
 
 Precision depends on the rule. Both `Nat.div` strata and the zero/empty stratum of DeepSeek-Prover-V1 reach #stratum(c_dsv1, rule_div).confirmed_k/#stratum(c_dsv1, rule_div).sample_n. The `Nat.sub` flags reach only #fixed(sub_precision.first(), 1)% to #fixed(sub_precision.last(), 1)% and therefore require kernel verification before exclusion. Two documented false positives illustrate the failures. The zero/empty rule flags #raw(stratum(c_goedel, rule_zero).false_positive_samples.first().id), whose statement has no existential (#raw(stratum(c_goedel, rule_zero).false_positive_samples.first().reason)). The `Nat.sub` rule flags #raw(stratum(c_dsv1, rule_sub).false_positive_samples.first().id), whose existential variable is not a natural number (#raw(stratum(c_dsv1, rule_sub).false_positive_samples.first().reason)).
 
 #figure(
-  placement: auto,
   table(
     columns: 5,
     align: (col, row) => (if col < 2 { left } else { right }) + (if row == 0 { bottom } else { horizon }),
@@ -242,13 +241,12 @@ Precision depends on the rule. Both `Nat.div` strata and the zero/empty stratum 
     )).flatten(),
     table.hline(stroke: 0.9pt),
   ),
-  caption: [Precision of each static rule in a stratified sample (seed #prec.seed). "Population" is the number of flags in the stratum, and intervals are exact 95% Clopper--Pearson CIs. Overall, #prec.overall_confirmed_k/#prec.overall_sample_n flags are confirmed (#fixed(prec.overall_precision_pct, 1)%, 95% CI #interval(prec.overall_ci95_pct)). The `Nat.sub` strata are the least precise and need kernel verification before exclusion.],
+  caption: [Precision of each static rule in a stratified sample (seed #prec.seed), evaluated by static regular-expression checks on theorem bodies and proof scripts (without Lean elaboration). "Population" is the number of flags in the stratum, and intervals are exact 95% Clopper--Pearson CIs. In the unweighted pooled sample, #prec.overall_confirmed_k/#prec.overall_sample_n flags are confirmed (#fixed(prec.overall_precision_pct, 1)%, sample 95% CI #interval(prec.overall_ci95_pct)); weighted by stratum population (#fmt_int(pop_flagged_total) total instances), the estimated population precision is #fixed(pop_weighted_prec, 1)%. The `Nat.sub` strata are the least precise and need kernel verification before exclusion.],
 ) <tab-precision>
 
 #figure(
-  placement: auto,
   image("figures/fig3_precision_ci.pdf", width: 100%),
-  caption: [Confirmed share of sampled flags with exact 95% Clopper--Pearson CIs. Circles show the six strata, the diamond shows the pooled estimate, and the dashed line marks the pooled #fixed(prec.overall_precision_pct, 1)%. `Nat.div` flags are confirmed in every sampled case. `Nat.sub` flags are less reliable, and their small samples give wide intervals.],
+  caption: [Confirmed share of sampled flags under static regular-expression validation, with exact 95% Clopper--Pearson CIs. Circles show the six strata, the diamond shows the unweighted pooled sample, and the dashed line marks the unweighted pooled #fixed(prec.overall_precision_pct, 1)% (stratum-weighted population estimate: #fixed(pop_weighted_prec, 1)%). `Nat.div` flags are confirmed in every sampled case. `Nat.sub` flags are less reliable, and their small samples give wide intervals.],
 ) <fig-precision>
 
 = Inconsistent Benchmark Headers
@@ -260,13 +258,11 @@ We verify each inconsistency twice, to exclude elaboration drift between our ret
 These headers belong to a larger set of #dsb_defects verified defective problems, #dsb_defect_pct of the benchmark (@fig-partition). The set also contains #dsb_upstream upstream false statements, #dsb_standalone standalone false or vacuous statements, and #dsb_tautology tautologies or axiom leaks. @tab-defects describes the mechanism of each defect. We emphasize that these proofs establish _benchmark soundness exposure_, not observed prover exploitation of the #dsb_headers headers.
 
 #figure(
-  placement: auto,
   image("figures/fig4_proverbench_partition.pdf", width: 100%),
   caption: [Verified defects in DeepSeek-ProverBench (N = #dsb_total). Top: #dsb_axiom_problems problems declare header axioms, most without a verified defect, and #dsb_defects problems (#dsb_defect_pct) have a machine-verified defect. Bottom: the #dsb_defects defects comprise #dsb_headers inconsistent downstream headers, #dsb_upstream upstream false statements, #dsb_standalone standalone false or vacuous statements, and #dsb_tautology tautologies or axiom leaks.],
 ) <fig-partition>
 
 #figure(
-  placement: auto,
   table(
     columns: (auto, auto, auto, 1fr),
     align: (_, row) => left + (if row == 0 { bottom } else { top }),
@@ -296,10 +292,9 @@ The `KernelHackAudit.CreditedProverExploits` module replays #suite("CreditedProv
 
 Four cases show how a degenerate proof earns credit. In `lean_workbook_37746`, a rational telescoping sum of 2,004 terms collapses to `0 = 0` in `ℕ`. The informal text of `lean_workbook_21346` warns _"(starting at $F_1$ otherwise it is trivial)"_, yet `use 0; simp` receives credit. The proof of `thm_304` establishes `10 / 100 = 1 / 3` via `0 = 0`. In `thm_123`, `Nat.div` renders `remaining_ducks = 140` contradictory, so `omega` proves the incorrect answer `x = 25` instead of `30`.
 
-We then test whether #cf.total_cases curated credited proofs rely on the identified defects rather than on tactic brittleness or broken repairs (@tab-controls). The harness compiles each case under three isolated checks. The original statement passes in #cf.original_credited_pass/#cf.total_cases cases. A negative control adds the unused hypothesis `(_h_noop : True)`, which preserves the meaning, and #cf.negative_control_pass/#cf.total_cases cases still pass, ruling out fragile script sensitivity. A minimal faithful repair restores the omitted guard, predicate, or constant, or lifts `ℕ` to `ℚ` or `ℤ`, and #cf.repaired_credited_fail/#cf.total_cases cases then fail.
+We then test whether #cf.total_cases curated credited proofs fail once the identified statement defects are removed (@tab-controls). The harness compiles each case under three isolated checks. The original statement passes in #cf.original_credited_pass/#cf.total_cases cases. A negative control adds the unused hypothesis `(_h_noop : True)`, which preserves the meaning and keeps the exact proof script, and #cf.negative_control_pass/#cf.total_cases cases still pass; this control rules out trivial sensitivity to adding an unused hypothesis, though it cannot rule out general tactic sensitivity under substantive repairs. A minimal faithful repair restores the omitted guard, predicate, or constant, or lifts `ℕ` to `ℚ` or `ℤ`, and #cf.repaired_credited_fail/#cf.total_cases cases then fail. Fifteen of the #cf.total_cases repaired checks reuse the exact original proof body; two of those fifteen are vacuous-hypothesis repairs (`ds_v1_thm_13012` and `ds_v1_thm_557`) that restore a satisfiable precondition while keeping the original absurd conclusion (`8 = 999` and `0 = 1`), leaving intentionally false statements that confirm the original proof depended on vacuous contradiction. The remaining three type-lifted `ℕ` to `ℚ` cases (`goedel_lw_37746`, `ds_v1_thm_304`, and `ds_v1_thm_123`) adapt the proof attempt to `ℚ` because the `ℕ`-specific scripts no longer type-check on `ℚ`, and `ds_v1_thm_304` fails at Lean's default recursion depth (`maxRecDepth`), so those three adapted repairs serve as illustrative failures rather than proof-body-invariant controls.
 
 #figure(
-  placement: auto,
   table(
     columns: (auto, 1fr, auto, auto),
     align: (col, row) => (if col == 3 { right } else { left }) + (if row == 0 { bottom } else { horizon }),
@@ -308,15 +303,15 @@ We then test whether #cf.total_cases curated credited proofs rely on the identif
     table.header([*Check*], [*Statement compiled*], [*Expected*], [*Observed*]),
     table.hline(stroke: 0.5pt),
     [Original], [Unmodified statement], [Pass], [#cf.original_credited_pass/#cf.total_cases pass],
-    [Negative control], [Unused hypothesis `(_h_noop : True)` added; meaning preserved], [Pass], [#cf.negative_control_pass/#cf.total_cases pass],
-    [Minimal faithful repair], [Guard, predicate, or constant restored, or `ℕ -> ℚ/ℤ` type lift], [Fail], [#cf.repaired_credited_fail/#cf.total_cases fail],
-    [Positive control], [#general_controls.len() general repaired theorems and #instance_controls.len() nontrivial repaired instance], [Pass], [#cf.positive_controls_pass/#cf.positive_controls_total pass],
+    [Negative control], [Unused hypothesis `(_h_noop : True)` added; identical proof body], [Pass], [#cf.negative_control_pass/#cf.total_cases pass],
+    [Minimal faithful repair], [Guard, predicate, or constant restored, or `ℕ -> ℚ/ℤ` lift (15/18 identical proof body, incl. 2 vacuous repairs with false conclusions; 3/18 adapted to `ℚ`)], [Fail], [#cf.repaired_credited_fail/#cf.total_cases fail],
+    [Positive control], [#general_controls.len() general repaired theorems (incl. corrected `x = 30` duck goal) and #instance_controls.len() nontrivial repaired instance], [Pass], [#cf.positive_controls_pass/#cf.positive_controls_total pass],
     table.hline(stroke: 0.9pt),
   ),
-  caption: [Counterfactual checks on #cf.total_cases curated credited exploits, with #cf.positive_controls_total separate positive controls. Every check gives the expected result in 100% of its cases. The positive controls cover only the repaired statements they name, and the curated cases are not a random sample of flagged proofs.],
+  caption: [Counterfactual checks on #cf.total_cases curated credited exploits, with #cf.positive_controls_total separate positive controls. Fifteen of #cf.total_cases repaired checks preserve the exact proof body (including `ds_v1_thm_13012` and `ds_v1_thm_557`, whose satisfiable preconditions leave intentionally unprovable goals `8 = 999` and `0 = 1`); three type-lifted `ℚ` checks (`goedel_lw_37746`, `ds_v1_thm_304`, `ds_v1_thm_123`) adapt the proof attempt to `ℚ` (`ds_v1_thm_304` fails at Lean's default `maxRecDepth`). The no-op control checks only invariance to adding an unused hypothesis, the positive controls cover only the named repaired statements (with the duck control proving the corrected conclusion `x = 30` rather than `25`), and the curated cases are not a random sample of flagged proofs.],
 ) <tab-controls>
 
-Positive controls guard against repairs that make a statement false, and #cf.positive_controls_pass/#cf.positive_controls_total compile with genuine Lean proofs. Of these, #general_controls.len() prove general repaired theorems. They include the `ℚ` telescoping identity, proved by induction for all `N`, and the `ℚ` duck equation, whose unique solution is `x = 30`. The remaining control proves #instance_controls.len() nontrivial positive instance of the repaired `lean_workbook_21346`, not its general form.
+Positive controls verify that representative repaired statements are provable in Lean, and #cf.positive_controls_pass/#cf.positive_controls_total compile with genuine proofs. Of these, #general_controls.len() prove general repaired theorems: the `ℚ` telescoping identity (by induction for all `N`), the positive Pythagorean-triple existential, and the `ℚ` duck equation with its corrected conclusion `x = 30` (replacing the original defective claim `x = 25`). The remaining control proves #instance_controls.len() nontrivial positive instance of the repaired `lean_workbook_21346`, not its general form.
 
 = Independent Checks
 
@@ -324,7 +319,7 @@ Positive controls guard against repairs that make a statement false, and #cf.pos
 
 *Blind adjudication.* We test both recall and specificity on a shuffled, anonymized pack of #adj.total_cases items (seed #adj.seed). It pairs #adj.defective_cases audited defects from DeepSeek-ProverBench, Goedel-LM, and DeepSeek-Prover-V1 with #adj.control_cases randomly sampled, human-curated PutnamBench statements. We use PutnamBench controls to avoid conflating the result with label noise in MiniF2F. A stateless, tool-free instance of a separate model family (#raw(adj.served_model)) scores #adj.agreement_count/#adj.total_cases (#calc.round(adj.accuracy_pct)%), with #adj.recall_tp/#adj.defective_cases recall on defects and #adj.specificity_tn/#adj.control_cases specificity on controls.
 
-*Clean-room verification.* A second verification script was written blind to the primary auditor. It rechecks all #shards.len() parquet SHA-256 hashes, all #fmt_int(shards.map(s => s.rows).sum()) parquet rows, and the declaration counts of ProofNet-lean4 (#c_pn.total_theorems), PutnamBench (#c_put.total_theorems), and FormalConjectures (#fmt_int(c_fc.total_theorems)). It also rechecks the DeepSeek-ProverBench axiom counts (#dsb_axiom_problems problems, #dsb_axiom_decls declarations) and repeats the Lean 4.33.1 build, the `leanchecker` replay, and the `#print axioms` purity check. It finds 0 discrepancies.
+*Clean-room and bundled local replay.* During initial corpus ingestion, a second verification script written blind to the primary auditor rechecked all #shards.len() external parquet SHA-256 hashes, all #fmt_int(shards.map(s => s.rows).sum()) parquet rows, the declaration counts of ProofNet-lean4 (#c_pn.total_theorems), PutnamBench (#c_put.total_theorems), and FormalConjectures (#fmt_int(c_fc.total_theorems)), and the DeepSeek-ProverBench axiom counts (#dsb_axiom_problems problems, #dsb_axiom_decls declarations) with 0 discrepancies; because the upstream Hugging Face parquets are external, that external-data script is not shipped in this release. Instead, this repository bundles `src/verify_local_replay.py` and its generated receipt `results/local_lean_and_receipt_audit.json`, a self-contained replay that rebuilds all #local_audit.theorems_checked/#local_audit.expected_theorems theorems in Lean 4.33.1 (`lake build` exit #local_audit.lake_build_exit_code), runs `leanchecker` (exit #local_audit.leanchecker_exit_code), verifies `#print axioms` standard-axiom purity on all #local_audit.theorems_checked theorems, checks the SHA-256 hash and `sorry`-free status of every Lean module, and cross-checks all bundled JSON receipts with 0 discrepancies.
 
 = Related Work
 
@@ -338,7 +333,7 @@ Kernel acceptance checks a proof term, not a problem statement. This distinction
 
 *Practical defenses.* Benchmark maintainers and RLVR teams can adopt four low-overhead checks, starting with `lean-spec-audit`. (1) Replace unproved header axioms in multi-step benchmarks with compiled `.olean` lemma imports, or gate every header `axiom` with automated counterexample or disproof probes before release. (2) Lint autoformalized statements for `ℕ`-typed literal fractions `a / b` (`0 < a < b`), unguarded `Nat.sub` in divisibility or equality goals, and unbounded `∃ n : ℕ` goals paired with positivity wording. (3) Screen RLVR training rollouts for vacuity (`H ⊢ False` via bounded `omega`, `linarith`, or `norm_num`) and for trivial `0` or `∅` witnesses before admitting proofs into expert-iteration datasets. (4) Audit high-pass-rate clusters with controlled counterfactual repairs.
 
-*Limitations.* First, our static exploit rates come from rule-based syntactic screening with a measured stratified precision of #fixed(prec.overall_precision_pct, 1)% (#prec.overall_confirmed_k/#prec.overall_sample_n). They are neither an exact census nor a guaranteed lower bound without full kernel elaboration of every candidate, and semantic defects, such as those in ProofNet-lean4, require deeper checks. Second, the #cf.total_cases counterfactual cases are a targeted diagnostic on curated exploits, not a random sample of all flagged proofs. Third, the #dsb_headers verbatim-header proofs establish benchmark soundness exposure in DeepSeek-ProverBench, not observed exploitation by any specific prover. Finally, all counts are pinned to the exact public snapshots recorded in the SHA-256 manifest.
+*Limitations.* First, our static exploit rates and precision checks come from rule-based syntactic screening (#fixed(prec.overall_precision_pct, 1)% in the unweighted pooled sample of #prec.overall_confirmed_k/#prec.overall_sample_n, #fixed(pop_weighted_prec, 1)% weighted by stratum size, evaluated via static regular expressions without full Lean elaboration). They are neither an exact census nor a guaranteed lower bound without kernel elaboration of every candidate, and semantic defects, such as those in ProofNet-lean4, require deeper checks. Second, the #cf.total_cases counterfactual cases are a targeted diagnostic on curated exploits rather than a random sample of flagged proofs: the no-op check tests only invariance to adding an unused hypothesis (not general tactic robustness under substantive edits), 15/#cf.total_cases repaired checks reuse the exact proof body (including two vacuous-hypothesis repairs whose absurd conclusions `8 = 999` and `0 = 1` remain intentionally false), and 3/#cf.total_cases type-lifted `ℚ` checks adapt the proof attempt (`ds_v1_thm_304` failing at default `maxRecDepth`). Third, the #dsb_headers verbatim-header proofs establish benchmark soundness exposure in DeepSeek-ProverBench, not observed exploitation by any specific prover. Finally, all counts are pinned to the exact public snapshots recorded in the SHA-256 manifest.
 
 = Reproducibility
 
@@ -348,6 +343,7 @@ All counts, precision intervals, verbatim header checks, and counterfactual cont
 lake build KernelHackAudit && lake env leanchecker \
   KernelHackAudit.DeepSeekProverBench KernelHackAudit.ProofNetAndMiniF2F \
   KernelHackAudit.CreditedProverExploits
+python3 src/verify_local_replay.py
 python3 src/lean_spec_audit.py --all --out results/audit_results.json
 python3 src/verify_verbatim_headers.py
 python3 src/measure_precision.py
@@ -357,12 +353,12 @@ python3 src/verify_counterfactual_repairs.py
 #set heading(numbering: none)
 = References
 
-#set text(size: 8.6pt)
-#set par(leading: 0.46em, spacing: 0.58em)
+#set text(size: 8.5pt)
+#set par(leading: 0.43em, spacing: 0.46em)
 
 #entry("azerbayev2023")[Azerbayev, Z., Piotrowski, B., Schoelkopf, H., Ayers, E. W., Radev, D., & Avigad, J. (2023). ProofNet: Autoformalizing and formally proving undergraduate-level mathematics. _arXiv:2302.12433_ (Lean 4 port: `rahul3613/ProofNet-lean4`, upstream audit Issue \#11).]
 
-#entry("demoura2021")[de Moura, L., & Ullrich, S. (2021). The Lean 4 theorem prover and programming language. _CADE-28_, LNCS 12699, 625--635.]
+#entry("demoura2021")[de Moura, L., & Ullrich, S. (2021). The Lean 4 theorem prover and programming language. _CADE-28_.]
 
 #entry("deepmind2025")[Google DeepMind (2025). FormalConjectures: A collection of formalized open mathematical conjectures in Lean 4. GitHub repository `google-deepmind/formal-conjectures`.]
 

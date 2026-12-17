@@ -5,16 +5,15 @@ measure_precision.py — Stratified Precision Audit with Exact Clopper-Pearson 9
 Draws a deterministic seeded (seed=20261215) stratified sample of flagged statements from
 Goedel-LM/Lean-workbook-proofs and deepseek-ai/DeepSeek-Prover-V1 across our three static
 exploit rules (`nat_div_literal_trunc`, `trivial_zero_or_empty_witness`, `nat_sub_underflow_exploit`),
-and validates each sampled item mechanically:
-  - `nat_div_literal_trunc`: verifies via AST/binder check whether the matched `a / b` (0 < a < b)
-    occurs inside an actual ℕ expression (no enclosing ℝ/ℚ/NNReal/ENNReal/Real./Finset.Icc cast),
-    and confirms Lean 4.33.1 evaluates `a / b = 0` in ℕ!
-  - `trivial_zero_or_empty_witness`: verifies the theorem concludes an existential `∃` and the
-    credited proof literally supplies `0`, `∅`, `{}`, or `fun _ => 0` as the witness.
-  - `nat_sub_underflow_exploit`: verifies the theorem contains `ℕ`-typed subtraction `- k`
-    and the credited proof literally instantiates `0` as the witness collapsing subtraction.
+and validates each sampled item via static regular-expression checks (without Lean elaboration):
+  - `nat_div_literal_trunc`: checks theorem-body text for literal `a / b` (0 < a < b)
+    with no Real/Rat/Complex/NNReal/ENNReal type token present.
+  - `trivial_zero_or_empty_witness`: checks that the theorem text contains an existential `∃`
+    and the credited proof script matches a `0`, `∅`, `{}`, or `fun _ => 0` witness pattern.
+  - `nat_sub_underflow_exploit`: checks that the theorem text contains an existential `ℕ`-typed
+    subtraction pattern and the credited proof script matches a `0` witness pattern.
 
-Computes exact Clopper-Pearson binomial 95% CIs via scipy.stats.beta.
+Computes exact Clopper-Pearson binomial 95% CIs via scipy.stats.beta (per stratum and unweighted pooled sample).
 """
 from __future__ import annotations
 

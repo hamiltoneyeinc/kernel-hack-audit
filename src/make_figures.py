@@ -245,7 +245,7 @@ def fig3_precision_ci():
         for s in strata
     ]
     pooled = precision["overall_precision_pct"]
-    rows.append(("All strata, pooled", pooled, precision["overall_ci95_pct"],
+    rows.append(("All strata, pooled (unwt.)", pooled, precision["overall_ci95_pct"],
                  precision["overall_confirmed_k"], precision["overall_sample_n"], BLACK, "D"))
 
     ax.axvline(pooled, linestyle="--", linewidth=0.8, color=BLACK, zorder=1)
@@ -261,7 +261,7 @@ def fig3_precision_ci():
     ax.set_xlim(15, 102)
     ax.set_xticks([20, 40, 60, 80, 100])
     ax.set_xlabel("Confirmed flags (%) with 95% Clopper–Pearson interval")
-    ax.text(pooled, 1.02, f"pooled {pooled:.1f}%", transform=ax.get_xaxis_transform(), ha="center", va="bottom")
+    ax.text(pooled, 1.02, f"unweighted {pooled:.1f}%", transform=ax.get_xaxis_transform(), ha="center", va="bottom")
     ax.text(1.03, 1.02, "Confirmed", transform=ax.transAxes, ha="left", va="bottom")
     add_grid(ax, "x")
     save(fig, "fig3_precision_ci")

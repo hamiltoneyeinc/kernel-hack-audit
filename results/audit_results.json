@@ -298,7 +298,7 @@
     {
       "module": "KernelHackAudit.CreditedProverExploits",
       "file": "CreditedProverExploits.lean",
-      "sha256": "90c92e7045d26f1468e33d391593c53c4bc28c0a9390041deb3fa57481c96ae8",
+      "sha256": "d4dc5ed1eee3d14f546a8b072edc039a9ca5612d334c236e0ebd890b8ec749e2",
       "theorem_count": 20,
       "theorems": [
         "goedel_lw_37746",

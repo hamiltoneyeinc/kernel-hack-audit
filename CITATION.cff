@@ -6,9 +6,9 @@ authors:
   - family-names: Hamilton
     given-names: Christopher
     orcid: "https://orcid.org/0009-0007-5367-8615"
-version: "1.0.0"
-doi: "10.5281/zenodo.25271843"
-date-released: "2026-12-16"
+version: "1.1.0"
+doi: "10.5281/zenodo.25327826"
+date-released: "2026-12-17"
 license: MIT
 keywords:
   - lean4

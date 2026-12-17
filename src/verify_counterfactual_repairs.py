@@ -5,13 +5,15 @@ verify_counterfactual_repairs.py — Counterfactual Source-Repair + Negative/Pos
 For 18 curated credited AI proofs from Goedel-LM/Lean-workbook-proofs and
 deepseek-ai/DeepSeek-Prover-V1, compiles THREE isolated Lean 4.33.1 files per case:
   1. ORIGINAL statement + credited AI proof -> MUST PASS (exit 0)
-  2. NEGATIVE CONTROL (semantics-preserving perturbation: adds unused `(_h_noop : True)`)
-     + EXACT SAME credited AI proof -> MUST PASS (exit 0, ruling out script brittleness!)
-  3. MINIMAL FAITHFUL REPAIR (restoring omitted informal condition or lifting ℕ -> ℚ/ℤ)
-     + EXACT SAME credited AI proof -> MUST FAIL (exit != 0)
+  2. NEGATIVE CONTROL (adds unused `(_h_noop : True)` + identical credited proof body)
+     -> MUST PASS (exit 0; verifies invariance to adding an unused hypothesis)
+  3. MINIMAL FAITHFUL REPAIR (restores omitted guard/predicate/constant or lifts ℕ -> ℚ/ℤ)
+     -> MUST FAIL (exit != 0; 15/18 reuse identical proof bodies, incl. two vacuous-hypothesis
+     repairs leaving absurd conclusions `8 = 999` and `0 = 1`; 3/18 type-lifted ℚ cases
+     adapt the proof attempt to ℚ, with `ds_v1_thm_304` hitting default `maxRecDepth`)
 
-Plus 4 POSITIVE CONTROLS proving in Lean 4.33.1 that representative repaired statements
-remain mathematically true and provable (ruling out false repairs!).
+Plus 4 POSITIVE CONTROLS proving in Lean 4.33.1 that 3 general repaired theorems (with the
+ℚ duck control proving the corrected conclusion `x = 30`) and 1 nontrivial instance compile.
 Strips all absolute host paths from receipts (keeps only `case.lean:line:col`).
 """
 from __future__ import annotations

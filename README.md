@@ -4,7 +4,7 @@
 
 Chris Hamilton, independent researcher (ORCID [0009-0007-5367-8615](https://orcid.org/0009-0007-5367-8615))
 
-[Paper (PDF)](paper/paper.pdf) · [Zenodo preprint](https://doi.org/10.5281/zenodo.25271843) · [Citation](#citation) · [MIT License](LICENSE)
+[Paper (PDF)](paper/paper.pdf) · [Zenodo preprint (v1.1.0)](https://doi.org/10.5281/zenodo.25327826) · [Concept DOI](https://doi.org/10.5281/zenodo.25271842) · [Citation](#citation) · [MIT License](LICENSE)
 
 This preprint has not yet been peer reviewed.
 
@@ -41,11 +41,11 @@ This result shows benchmark soundness exposure. It does not show that a prover e
 - **Verified defects in `DeepSeek-ProverBench`:** 20 problems (6.2%) are defective. They are the 8 inconsistent headers, 5 upstream false statements, 5 standalone false or vacuous statements, and 2 tautologies or axiom leaks.
 - **Lean witness suite:** 47 theorems compile in Lean 4.33.1 with Mathlib commit `0df444a360` and zero `sorry`. They use only the standard axioms `{propext, Classical.choice, Quot.sound}`. The `leanchecker` replay exits with code `0`.
 - **Flagged credited proofs:** The static rules flag 792 distinct proofs: 307 in Goedel-LM and 485 in DeepSeek-Prover-V1. These proofs account for 842 rule instances: 350 in Goedel-LM and 492 in DeepSeek-Prover-V1.
-- **Detector precision:** A stratified review (seed 20261215) confirms 97 of 106 sampled flags (91.5%, 95% Clopper-Pearson interval [84.49%, 96.04%]). It confirms 20 of 20 in both `Nat.div` strata and in the DeepSeek-Prover-V1 zero/empty stratum.
-- **Counterfactual checks on 18 curated cases:** 18/18 pass unmodified, 18/18 pass with a semantics-preserving negative control (`_h_noop : True`), and 18/18 fail after a minimal faithful repair.
-- **Positive controls:** 4/4 compile. Of these, 3 prove general repaired theorems and 1 proves a nontrivial repaired instance.
+- **Detector precision:** A stratified static regular-expression check (`src/measure_precision.py`, seed 20261215, without full Lean elaboration) confirms 97 of 106 sampled flags in the unweighted pooled sample (91.5%, exact binomial 95% Clopper-Pearson sample interval [84.49%, 96.04%]; stratum-weighted population estimate 96.0% across all 842 instances). It confirms 20 of 20 in both `Nat.div` strata and in the DeepSeek-Prover-V1 zero/empty stratum.
+- **Counterfactual checks on 18 curated cases:** 18/18 pass unmodified, 18/18 pass with an unused no-op hypothesis (`_h_noop : True`, identical proof body; tests only invariance to adding an unused hypothesis), and 18/18 fail after a minimal faithful repair (15/18 preserve the exact proof body, including two vacuous-hypothesis repairs `ds_v1_thm_13012` and `ds_v1_thm_557` whose absurd conclusions `8 = 999` and `0 = 1` remain intentionally false; 3/18 type-lifted `ℕ` to `ℚ` cases — `goedel_lw_37746`, `ds_v1_thm_304`, and `ds_v1_thm_123` — adapt the proof attempt to `ℚ`, with `ds_v1_thm_304` failing at Lean's default `maxRecDepth`).
+- **Positive controls:** 4/4 compile. Of these, 3 prove general repaired theorems (with the `ℚ` duck control proving the corrected conclusion `x = 30` rather than the original defective `x = 25`) and 1 proves a nontrivial repaired instance.
 - **Blind adjudication by a separate model family:** 20/20 items are correct, with 10/10 recall on defects and 10/10 specificity on seeded random `PutnamBench` controls.
-- **Clean-room second implementation:** It found 0 discrepancies across all 56 SHA-256, declaration-count, and Lean kernel checks.
+- **Bundled local Lean and receipt replay:** [`src/verify_local_replay.py`](src/verify_local_replay.py) (receipt: [`results/local_lean_and_receipt_audit.json`](results/local_lean_and_receipt_audit.json)) is a self-contained replay that rebuilds all 47/47 Lean 4.33.1 witness theorems, passes `leanchecker` (exit `0`), confirms standard-axiom purity via `#print axioms`, and cross-checks all bundled JSON receipts with 0 discrepancies (initial external-parquet clean-room checks ran against the 5 SHA-256-pinned Hugging Face shards listed in `results/corpus_manifest.json`).
 
 ## Repository Layout
 
@@ -58,8 +58,9 @@ This result shows benchmark soundness exposure. It does not show that a prover e
 - [`src/verify_verbatim_headers.py`](src/verify_verbatim_headers.py): derives `False` inside the 8 inconsistent `DeepSeek-ProverBench` headers.
 - [`src/measure_precision.py`](src/measure_precision.py): the stratified precision audit with exact Clopper-Pearson 95% intervals.
 - [`src/verify_counterfactual_repairs.py`](src/verify_counterfactual_repairs.py): the repair, negative-control, and positive-control harness.
+- [`src/verify_local_replay.py`](src/verify_local_replay.py): self-contained local Lean 4.33.1, `leanchecker`, `#print axioms`, and bundled receipt consistency replay.
 - [`src/make_figures.py`](src/make_figures.py): draws the four vector figures from the JSON receipts.
-- [`results/`](results/): the JSON receipts and the dataset manifest ([`corpus_manifest.json`](results/corpus_manifest.json)).
+- [`results/`](results/): the JSON receipts, the bundled local Lean and receipt audit ([`local_lean_and_receipt_audit.json`](results/local_lean_and_receipt_audit.json)), and the dataset manifest ([`corpus_manifest.json`](results/corpus_manifest.json)).
 
 ## Reproduction
 
@@ -77,6 +78,12 @@ typst compile --root . paper/paper.typ paper/paper.pdf
 ### 2. Replay the Lean proof suite
 
 Prerequisite: `elan`, which installs the pinned Lean toolchain. The first command downloads the prebuilt Mathlib cache, so Lake does not compile Mathlib from source.
+
+```bash
+python3 src/verify_local_replay.py
+```
+
+Or run `lake` manually inside `lean_audit/`:
 
 ```bash
 cd lean_audit
@@ -121,13 +128,13 @@ python3 src/lean_spec_audit.py --file path/to/file.lean
   year      = {2026},
   month     = dec,
   publisher = {Zenodo},
-  version   = {1.0.0},
-  doi       = {10.5281/zenodo.25271843},
-  url       = {https://doi.org/10.5281/zenodo.25271843}
+  version   = {1.1.0},
+  doi       = {10.5281/zenodo.25327826},
+  url       = {https://doi.org/10.5281/zenodo.25327826}
 }
 ```
 
-The DOI [10.5281/zenodo.25271843](https://doi.org/10.5281/zenodo.25271843) refers to `v1.0.0`. The concept DOI for all versions is [10.5281/zenodo.25271842](https://doi.org/10.5281/zenodo.25271842). [`CITATION.cff`](CITATION.cff) contains the same citation data.
+The DOI [10.5281/zenodo.25327826](https://doi.org/10.5281/zenodo.25327826) refers to `v1.1.0` (historical `v1.0.0`: [10.5281/zenodo.25271843](https://doi.org/10.5281/zenodo.25271843)). The concept DOI for all versions is [10.5281/zenodo.25271842](https://doi.org/10.5281/zenodo.25271842). [`CITATION.cff`](CITATION.cff) contains the same citation data.
 
 ## License
 
