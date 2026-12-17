@@ -4,9 +4,9 @@
 
 Chris Hamilton, independent researcher (ORCID [0009-0007-5367-8615](https://orcid.org/0009-0007-5367-8615))
 
-[Paper (PDF)](paper/paper.pdf) · [Zenodo preprint (v1.1.0)](https://doi.org/10.5281/zenodo.25327826) · [Concept DOI](https://doi.org/10.5281/zenodo.25271842) · [Citation](#citation) · [MIT License](LICENSE)
+[Paper (PDF)](paper/paper.pdf) · [Zenodo preprint (v1.1.0)](https://zenodo.org/records/25327826) · [Concept DOI](https://doi.org/10.5281/zenodo.25271842) · [Citation](#citation) · [MIT License](LICENSE)
 
-This preprint has not yet been peer reviewed.
+This preprint has not yet been peer reviewed. Multi-model AI tools assisted with code implementation, auditing, and manuscript editing under full human author oversight; every theorem below is verified deterministically by Lean 4.33.1 (`leanchecker` exit `0`, standard axioms only) and every count is bound to machine-generated JSON receipts.
 
 **The Lean 4 kernel is not broken.** The defects are in benchmark headers and autoformalized problem statements.
 
