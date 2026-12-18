@@ -135,12 +135,12 @@ AI tools assisted with software implementation, verification scripting, and manu
   month     = dec,
   publisher = {Zenodo},
   version   = {1.1.0},
-  doi       = {10.5281/zenodo.25327826},
-  url       = {https://doi.org/10.5281/zenodo.25327826}
+  doi       = {10.5281/zenodo.25271842},
+  url       = {https://zenodo.org/records/25327826}
 }
 ```
 
-The DOI [10.5281/zenodo.25327826](https://doi.org/10.5281/zenodo.25327826) refers to `v1.1.0` (historical `v1.0.0`: [10.5281/zenodo.25271843](https://doi.org/10.5281/zenodo.25271843)). The concept DOI for all versions is [10.5281/zenodo.25271842](https://doi.org/10.5281/zenodo.25271842). [`CITATION.cff`](CITATION.cff) contains the same citation data.
+The concept DOI for all versions is [10.5281/zenodo.25271842](https://doi.org/10.5281/zenodo.25271842); the `v1.1.0` archive record is live at [zenodo.org/records/25327826](https://zenodo.org/records/25327826) (historical `v1.0.0`: [10.5281/zenodo.25271843](https://doi.org/10.5281/zenodo.25271843)). [`CITATION.cff`](CITATION.cff) contains the same citation data.
 
 ## License
 

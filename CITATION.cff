@@ -7,7 +7,8 @@ authors:
     given-names: Christopher
     orcid: "https://orcid.org/0009-0007-5367-8615"
 version: "1.1.0"
-doi: "10.5281/zenodo.25327826"
+doi: "10.5281/zenodo.25271842"
+url: "https://zenodo.org/records/25327826"
 date-released: "2026-12-17"
 license: MIT
 keywords:
