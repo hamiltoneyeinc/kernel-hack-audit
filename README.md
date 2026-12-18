@@ -2,17 +2,17 @@
 
 **Specification Gaming in Formal Theorem Proving: Automated Lean 4 Auditing Exposes Training-Reward Exploits, Inconsistent Benchmark Axioms, and Provably False Theorems**
 
-Chris Hamilton, independent researcher (ORCID [0009-0007-5367-8615](https://orcid.org/0009-0007-5367-8615))
+Christopher Hamilton, O.D. (ORCID [0009-0007-5367-8615](https://orcid.org/0009-0007-5367-8615)), christopherhamiltonresearch@gmail.com
 
 [Paper (PDF)](paper/paper.pdf) · [Zenodo preprint (v1.1.0)](https://zenodo.org/records/25327826) · [Concept DOI](https://doi.org/10.5281/zenodo.25271842) · [Citation](#citation) · [MIT License](LICENSE)
 
-This preprint has not yet been peer reviewed. Multi-model AI tools assisted with code implementation, auditing, and manuscript editing under full human author oversight; every theorem below is verified deterministically by Lean 4.33.1 (`leanchecker` exit `0`, standard axioms only) and every count is bound to machine-generated JSON receipts.
-
-**The Lean 4 kernel is not broken.** The defects are in benchmark headers and autoformalized problem statements.
+- **Status:** preprint v1.1.0, not yet peer reviewed.
 
 ## Example
 
-This example is from `DeepSeek-ProverBench` (`linear_algebra__p5_2`, commit `3b9f067088`). This definition is supposed to swap two rows:
+A benchmark definition that is supposed to swap two rows of a matrix returns the zero matrix when it is applied to the 2x2 identity matrix. The same benchmark problem assumes, as an axiom, that this swap changes the sign of the determinant. Together the two statements give `0 = -1`, so a prover can derive any conclusion from the problem header alone.
+
+The definition is from `DeepSeek-ProverBench` (`linear_algebra__p5_2`, commit `3b9f067088`):
 
 ```lean
 def swapRows {R : Type*} [CommRing R] (A : Matrix n n R) (i j : n) : Matrix n n R :=
@@ -30,9 +30,11 @@ theorem header_inconsistent : False := by
   omega
 ```
 
-This result shows benchmark soundness exposure. It does not show that a prover exploited the header.
+This result shows benchmark soundness exposure. It does not show that a prover exploited the header. The Lean 4 kernel is not broken: the defects are in benchmark headers and autoformalized problem statements.
 
-## Highlights
+## Findings and Checks
+
+Every theorem below is checked by Lean 4.33.1 (`leanchecker` exit `0`, standard axioms only), and every count is bound to a machine-generated JSON receipt in [`results/`](results/).
 
 - **Corpora:** The audit covers 70,267 formal declarations in 7 pinned public Lean 4 corpora.
   - 57,253 are credited AI proofs from `Goedel-LM/Lean-workbook-proofs` and `deepseek-ai/DeepSeek-Prover-V1`.
@@ -118,6 +120,10 @@ Prerequisite: Python 3 with `pyarrow`.
 ```bash
 python3 src/lean_spec_audit.py --file path/to/file.lean
 ```
+
+## AI Assistance
+
+AI tools assisted with software implementation, verification scripting, and manuscript preparation. Every reported result passed independent deterministic checks, and the author takes full responsibility for all claims. The blind adjudication step in the paper used a language model as the adjudicator; the model identifier is recorded in [`results/balanced_adjudication_scored.json`](results/balanced_adjudication_scored.json).
 
 ## Citation
 
